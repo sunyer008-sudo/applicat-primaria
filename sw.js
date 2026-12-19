@@ -1,5 +1,5 @@
 // Applica'T Primaria. Con internet, siempre la última versión; sin internet, la copia guardada. Cambia VERSION en cada subida.
-const VERSION='primaria-20261219-0915';
+const VERSION='primaria-20261219-0918';
 const SHELL=['./','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('primaria-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
