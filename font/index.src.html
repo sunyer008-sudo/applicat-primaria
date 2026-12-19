@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Applica'T Primaria</title>
-<meta name="claude:search" content="App de estudio para primaria con página de inicio, avisos, agenda con calendario, asignaturas y estadísticas personales. La primera asignatura, Social Science, trae mapas mudos interactivos de las comunidades autónomas y provincias de España, con prácticas, examen y repaso de errores. Diseño oscuro con colores vivos y opción clara; parecida a una agenda escolar con juegos tipo Seterra.">
+<meta name="claude:search" content="App de estudio para primaria con página de inicio, avisos, agenda con calendario, asignaturas y estadísticas personales. Social Science trae mapas mudos interactivos de España; Matemáticas, tablas de multiplicar con contrarreloj. Hay prácticas, examen y repaso de errores. Diseño oscuro con colores vivos y opción clara; parecida a una agenda escolar con juegos tipo Seterra.">
 <style>@font-face{font-family:Lexend;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:100 900}
 :root{color-scheme:dark;--bg:#1B1530;--sf:#2A2247;--s2:#352B5A;--bd:#5A4D91;--ed:#120D24;--tx:#F5F1FF;--sec:#CFC6EE;--pr:#6A47F0;--pe:#3A22B8;--ok:#4ADE80;--okb:#173D33;--no:#FF8F8F;--nob:#4A2036;--sea:#1D2C5E;--seat:#A9BBF0;--vec:#3C4478;--land:#9385D6;--ln:#1B1530}
 :root.clar{color-scheme:light;--bg:#FFF4DC;--sf:#FFF;--s2:#F6EBCB;--bd:#D9C68E;--ed:#E2D2A0;--tx:#1F1B3A;--sec:#5B5278;--pr:#5B3DF5;--ok:#0F7A4E;--okb:#DDF5E8;--no:#B3261E;--nob:#FFE3DD;--sea:#BFE3FA;--seat:#2B5A80;--vec:#DDE3D8;--land:#FFFBEF;--ln:#5B5278}
@@ -55,6 +55,11 @@ form{display:flex;gap:10px}form.col{display:grid;gap:16px}form label>input{width
 textarea{display:block;width:100%;margin-top:6px;padding:12px 18px;border-radius:18px;border:2px solid var(--bd);background:var(--sf);color:inherit;font:500 17px/1.4 Lexend,sans-serif;resize:vertical}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cd{text-align:center;font-size:13px;color:var(--sec)}.cg button{height:48px;border-radius:14px;text-align:center;font-weight:500;padding:4px 0 0;line-height:1.3}.cg .lb_{background:color-mix(in srgb,#F59BD9 26%,transparent)}.cg .hy{border:2px solid #FFC93C;padding-top:2px}.cg [aria-pressed=true]{background:var(--pr);color:#fff;font-weight:700}.cg i{display:flex;justify-content:center;gap:3px;height:10px;align-items:center}.cg u{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .pt{flex:none;display:inline-block;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}.rb .pt{margin-right:8px}.ley{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}.ley li{display:flex;align-items:center;gap:8px}
+.tb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 18px}.tb button{height:50px;border-radius:16px;border:2px solid var(--bd);background:var(--sf);font-size:20px;font-weight:600;text-align:center;padding:0}.tb .to{grid-column:1/-1;font-size:17px}.tb [aria-pressed=true]{background:#FFC93C;border-color:#FFC93C;color:#1A1030}
+.gt{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;max-width:460px;margin:auto}.gt>*{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;font-size:13px}.gt b{color:var(--sec)}.gt span{background:var(--s2)}.gt .s{color:#1A1030;font-weight:600}
+.tv{display:grid;gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column}.tv button{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:8px 16px;border-radius:18px;background:var(--sf);border:2px solid var(--bd);font-size:19px}.tv button:disabled{cursor:default}.tv b{color:#FFC93C;font-size:23px}.clar .tv b{color:var(--pr)}
+.mu{font-size:clamp(38px,12vw,60px);text-align:center;margin:22px 0;font-weight:700;white-space:nowrap}.mu span{display:inline-block;min-width:1.5em;padding:0 .15em;border-radius:18px;background:var(--s2)}.mu .si{background:var(--ok);color:#10261c}.mu .no{background:var(--no);color:#2c0a0a}.clar .mu .si,.clar .mu .no{color:#fff}
+.gr4 .op{min-height:74px;font-size:28px;text-align:center}.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:auto}.kp button{height:64px;border-radius:20px;background:var(--sf);border:2px solid var(--bd);box-shadow:0 4px 0 var(--ed);font-size:26px;font-weight:600;text-align:center;padding:0;touch-action:manipulation}.kp button:active{transform:translateY(3px);box-shadow:none}.kp .okb{background:var(--pr);border-color:var(--pr);color:#fff;display:grid;place-items:center}.bie{text-align:center;font-size:22px;font-weight:700;margin-top:16px;color:var(--ok)}
 .fle{width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);text-align:center;font-size:22px;line-height:1;padding:0}.cal .ab{color:var(--sec)}.ag span.ab{display:grid;place-items:center;pointer-events:none}
 @media(min-width:640px){.ts{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
@@ -90,6 +95,7 @@ const PRO={
 '45':['Toledo'],'46':['Valencia','València',['València']],'47':['Valladolid'],'48':['Bizkaia','Bilbao',['Vizcaya']],'49':['Zamora'],'50':['Zaragoza']};
 const DIST=['01','07','20','26','31','33','39','48']; // capital con nombre distinto al de la provincia
 const ZONAS=[['todas','Todas',null],['norte','Norte',['12','03','06','16','15','17']],['centro','Centro',['07','13','08']],['este','Este',['02','09','10','04','14']],['sur','Sur e islas Canarias',['11','01','05']]];
+const TAB='Tablas de multiplicar';
 const COL=['#FFC93C','#FF8A6B','#6BC5FF','#3DDC97','#F59BD9','#B79CFF'];
 const M={
  c:{n:'Comunidades autónomas',s:'17 comunidades y 2 ciudades autónomas',uno:'comunidad',ids:Object.keys(COM),geo:G.com},
@@ -103,7 +109,7 @@ const ACT={
  com:{n:'¿De qué comunidad?',s:'Une cada provincia con su comunidad',c:'#F59BD9',i:'link',m:'p',f:(m,i)=>!uni(G.pc[i])},
  cap:{n:'Capitales',s:'Elige la capital',c:'#FF8A6B',i:'star',f:(m,i)=>m==='c'?!COM[i].cd:DIST.includes(i)},
  esc:{n:'Escribe el nombre',s:'Sin pistas: el más difícil',c:'#B79CFF',i:'pen'}};
-const IC={globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9 9.500a3 2.500 0 0 1 6 0c0 2-2 2-3 3.500M12 17h.01"/>',link:'<path d="M9 15l6-6M10 6l1-1a4.500 4.500 0 0 1 7 7l-1 1M14 18l-1 1a4.500 4.500 0 0 1-7-7l1-1"/>',star:'<path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/>',pen:'<path d="M13 21h8M4 16 16.500 3.500a2.800 2.800 0 0 1 4 4L8 20l-5 1z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2.200 2.200 0 0 0 4 0"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',ok:'<path d="m5 12 5 5 9-10"/>',eye:'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const IC={mult:'<path d="M6 6l12 12M18 6 6 18"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2h6"/>',globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10"/>',search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9 9.500a3 2.500 0 0 1 6 0c0 2-2 2-3 3.500M12 17h.01"/>',link:'<path d="M9 15l6-6M10 6l1-1a4.500 4.500 0 0 1 7 7l-1 1M14 18l-1 1a4.500 4.500 0 0 1-7-7l1-1"/>',star:'<path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/>',pen:'<path d="M13 21h8M4 16 16.500 3.500a2.800 2.800 0 0 1 4 4L8 20l-5 1z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2.200 2.200 0 0 0 4 0"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',ok:'<path d="m5 12 5 5 9-10"/>',eye:'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
 const ic=n=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg></span>`;
 const $=s=>document.querySelector(s),KEY='applicat-primaria-mapas';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -111,7 +117,7 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const net=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/^ *((principado|comunidad foral|comunidad|region|provincia|islas|illes|la|las|a|el) +(de +)?)+/,'').replace(/ +/g,' ').trim();
 
 // Progreso: solo en este dispositivo. ok['c.loc.01']=1 acertada la última vez, 0 fallada
-let D={ok:{},z:'todas',clar:0,nom:1,ex:{},t:{},pk:{},pr:[],h:[],no:[],np:{},ap:'',vi:{}};
+let D={ok:{},z:'todas',clar:0,nom:1,ex:{},t:{},pk:{},pr:[],h:[],no:[],np:{},ap:'',vi:{},ta:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 let V={v:'home'},P=null;
@@ -121,23 +127,24 @@ let clave='',nube='',ocup=0,adu='',adm='';try{adu=localStorage.getItem(KEY+'-adu
 const olvida=()=>{adu='';try{localStorage.removeItem(KEY+'-adulto')}catch(e){}};
 const apunta=(k,v)=>{D.ok[k]=v;D.t[k]=Date.now();D.pk[k]=1};
 const NZ=z=>z==='c'?'Todas':ZONAS.find(x=>x[0]===z.slice(2))[1];
+// Guarda una ronda de cualquier asignatura. m: tema, a: actividad, z: parte, b: aciertos, n: preguntas, f y fn: códigos y nombres de los fallos
+function anota(o){const u={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:Date.now(),s:deTema(o.m).n,...o};if(u.inc)u.a+=' (sin acabar)';D.pr=[...D.pr,u].slice(-200);D.h=[...D.h,{...u,dis:aparato()}].slice(-400);save();sinc()}
 function cierra(){if(!P||!P.res.length||P.fin)return;P.fin=1;const f=P.ks.filter((k,i)=>P.res[i]===false);
- D.pr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:Date.now(),s:deTema(M[P.t.m].n).n,m:M[P.t.m].n,a:P.ex?'Examen':P.rep?'Test de errores':ACT[P.t.a].n,z:P.rep?'':NZ(P.ex||(P.t.m==='c'?'c':'p.'+D.z)),b:P.res.filter(Boolean).length,n:P.res.length,f,fn:f.map(k=>it(P.t.m,k.slice(6)).n),inc:P.res.length<P.ks.length});
- const u=D.pr[D.pr.length-1];if(u.inc)u.a+=' (sin acabar)';D.h.push({...u,dis:aparato()});D.h=D.h.slice(-400);D.pr=D.pr.slice(-200);save();sinc()}
+ anota({m:M[P.t.m].n,a:P.ex?'Examen':P.rep?'Test de errores':ACT[P.t.a].n,z:P.rep?'':NZ(P.ex||(P.t.m==='c'?'c':'p.'+D.z)),b:P.res.filter(Boolean).length,n:P.res.length,f,fn:f.map(k=>it(P.t.m,k.slice(6)).n),inc:P.res.length<P.ks.length})}
 const aparato=()=>{const u=navigator.userAgent;return/iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Móvil Android':'Tableta Android'):'Ordenador'};
 async function sinc(){if(!NUBE||!clave||ocup||!navigator.onLine)return;ocup=1;nube='Guardando…';
- const est={},ids=D.pr.map(x=>x.id),not=Object.keys(D.np).map(i=>D.no.find(n=>n.i===i)||{i,del:1,t:D.np[i]});for(const k in D.pk){const[m,a,i]=k.split('.');if(M[m]&&ACT[a]&&k in D.ok)est[k]=[D.ok[k],D.t[k]||1,M[m].n,ACT[a].n,it(m,i).n]}
+ const est={},ids=D.pr.map(x=>x.id),not=Object.keys(D.np).map(i=>D.no.find(n=>n.i===i)||{i,del:1,t:D.np[i]});for(const k in D.pk){const[m,a,i]=k.split('.');if(M[m]&&ACT[a]&&k in D.ok)est[k]=[D.ok[k],D.t[k]||1,M[m].n,ACT[a].n,it(m,i).n];else if(m==='t'&&TA[a])est[k]=[D.ok[k],D.t[k]||1,TAB,TA[a].n,i.replace('x',' × ')]}
  try{const c=new AbortController(),to=setTimeout(()=>c.abort(),30000);const x=await(await fetch(NUBE,{method:'POST',body:JSON.stringify({clave,adulto:adu,dis:aparato(),est,ron:D.pr,not}),signal:c.signal})).json();clearTimeout(to);
   if(!x.ok)nube={clave:'La clave no coincide con la de la hoja.',sinclave:'Falta escribir la clave en la hoja, en la pestaña Ajustes.',espera:'Demasiados intentos. Prueba dentro de 10 minutos.'}[x.error]||'No se ha podido guardar. Se reintentará.';
   else{for(const k in est)if((D.t[k]||1)===est[k][1])delete D.pk[k];D.pr=D.pr.filter(y=>!ids.includes(y.id));
    for(const k in x.est){const[v,t]=x.est[k];if(!(k in D.ok)||t>(D.t[k]||0)){D.ok[k]=v;D.t[k]=t;delete D.pk[k]}}
-   for(const k in x.ex){const[n,z]=k.split('|'),q=n===M.c.n?'c':'p.'+(ZONAS.find(y=>y[1]===z)||[])[0],b=D.ex[q];if(q==='c'||!q.endsWith('undefined'))D.ex[q]={u:x.ex[k],m:Math.max(x.ex[k],b?b.m:0)}}
+   for(const k in x.ex){const[n,z]=k.split('|'),q=n===TAB?'t.'+z:n===M.c.n?'c':'p.'+(ZONAS.find(y=>y[1]===z)||[])[0],b=D.ex[q];if(q==='c'||!q.endsWith('undefined'))D.ex[q]={u:x.ex[k],m:Math.max(x.ex[k],b?b.m:0)}}
    if(adu&&'ad'in x){if(x.ad)adm='';else{adm='La clave de adulto no coincide o falta en la hoja (pestaña Ajustes).';olvida()}}
    if(x.not){for(const n of not)if(D.np[n.i]===n.t)delete D.np[n.i];D.no=[...x.not.filter(n=>!D.np[n.i]),...D.no.filter(n=>D.np[n.i])]}
    if(x.his){const v=new Set(x.his.map(h=>h.id));D.h=[...x.his,...D.h.filter(h=>!v.has(h.id))].sort((a,b)=>a.t-b.t).slice(-400)}
    save();nube='Guardado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.'}
  }catch(e){nube='Sin conexión. Se guardará más tarde.'}
- ocup=0;if(['home','soc','menu','nube','cuenta','adulto'].includes(V.v)&&!/^(k|ka|na)$/.test(document.activeElement?.id))draw(1)}
+ ocup=0;if(['home','soc','mat','menu','nube','cuenta','adulto'].includes(V.v)&&!/^(k|ka|na)$/.test(document.activeElement?.id))draw(1)}
 const zona=m=>m==='c'?null:ZONAS.find(z=>z[0]===D.z)[2];
 const pool=(m,a,z=zona(m))=>M[m].ids.filter(i=>(!z||z.includes(it(m,i).com))&&(!a||!ACT[a].f||ACT[a].f(m,i)));
 const acts=m=>Object.keys(ACT).filter(a=>!ACT[a].m||ACT[a].m===m);
@@ -219,6 +226,31 @@ function repaso(m){const ks=mix(fallos(m)).slice(0,10);if(!ks.length)return go({
 
 const bar=(t,a='home',v='')=>`<div class="bar"><button class="pill" data-a="${a}" data-v="${v}">Atrás</button><b>${t}</b></div>`;
 const zonas=()=>`<div class="chips" role="group" aria-label="Zona">${ZONAS.map(z=>`<button class="pill" data-a="zona" data-v="${z[0]}" aria-pressed="${D.z===z[0]}">${z[1]}</button>`).join('')}</div>`;
+// TABLAS DE MULTIPLICAR. Códigos: t.actividad.7x8
+const TA={ele:{n:'Elige el resultado',s:'Cuatro opciones para empezar',c:'#3DDC97',i:'ask'},esc:{n:'Escribe el resultado',s:'De memoria, con el teclado',c:'#6BC5FF',i:'pen'},fal:{n:'¿Qué número falta?',s:'7 × ? = 56. Ayuda a dividir',c:'#F59BD9',i:'search'}};
+const tablas=()=>D.ta.length?D.ta:[1,2,3,4,5,6,7,8,9,10];
+const zonaT=()=>!D.ta.length||D.ta.length===10?'Todas':D.ta.length===1?`Tabla del ${D.ta[0]}`:`Tablas ${D.ta.slice(0,-1).join(', ')} y ${D.ta.at(-1)}`;
+const hechosT=()=>tablas().flatMap(x=>[...Array(10)].map((_,i)=>`${x}x${i+1}`));
+const xy=k=>k.split('.')[2].split('x').map(Number);
+const dicho=k=>{const[x,y]=xy(k);return`${x} × ${y}`};
+function pista(x,y){const m=(a,b)=>`${a} × ${b} = ${a*b}`;return{1:'Por 1, el número se queda igual.',2:`Es el doble de ${x}.`,3:`${m(x,2)}, y ${x} más.`,4:`${m(x,2)}, y otra vez el doble.`,5:`Es la mitad de ${m(x,10)}.`,6:`${m(x,5)}, y ${x} más.`,7:`${m(x,5)} y ${m(x,2)}: súmalos.`,8:`${m(x,4)}, y otra vez el doble.`,9:`${m(x,10)}, menos ${x}.`,10:'Por 10, se añade un cero.'}[y]}
+let J=null,reloj=0;
+function preg(){const[x,y]=xy(J.ks[J.n].k),a=J.ks[J.n].k.split('.')[1],r=a==='fal'?y:x*y,q={x,y,a,r,v:'',ok:null};
+ if(a==='ele'){const c=new Set();for(const d of mix([r+x,r-x,r+y,r-y,r+10,r-10,r+1,r-1,r+2]))if(d>0&&d!==r&&c.size<3)c.add(d);let z=r+3;while(c.size<3)c.add(z++);q.o=mix([r,...c])}J.q=q}
+function tempieza(t,ks,o={}){clearInterval(reloj);J={t,ks:ks.map(k=>({k})),n:0,b:0,h:0,f:[],det:[],z:zonaT(),...o};preg();if(o.crono){J.fin=Date.now()+60000;reloj=setInterval(()=>{if(V.v!=='tjug')return clearInterval(reloj);const q=Math.max(0,J.fin-Date.now()),e=$('#cr');if(e){e.style.width=q/600+'%';$('#sg').textContent=Math.ceil(q/1000)+' s'}if(!q)tacaba()},200)}go({v:'tjug'})}
+const orden=a=>mix(hechosT()).map(h=>`t.${a}.${h}`).sort((p,q)=>(D.ok[p]||0)-(D.ok[q]||0));
+const crono=()=>{let l=[];while(l.length<120)l=[...l,...mix(hechosT())];return l.map(h=>`t.esc.${h}`)};
+function tresp(v){const q=J.q,c=J.ks[J.n];if(q.ok!=null)return;q.v=v;q.ok=+v===q.r;
+ if(!c.rep){J.h++;if(q.ok)J.b++;else{J.f.push(c.k);J.det.push([c.k,v])}apunta(c.k,q.ok?1:0);save()}
+ if(J.ex)return tsigue();
+ if(!q.ok&&!J.crono)J.ks.push({k:c.k,rep:1});
+ draw(1);if(q.ok||J.crono){const j=J,n=J.n;setTimeout(()=>{if(J===j&&J.n===n&&V.v==='tjug')tsigue()},q.ok?(J.crono?250:650):1300)}else $('#seg')?.focus({preventScroll:true})}
+function tsigue(){J.n++;if(J.n<J.ks.length){preg();draw(1)}else tacaba()}
+function tanota(inc){if(J.no||!J.h)return;J.no=1;const u=[...new Set(J.f)];anota({m:TAB,a:J.ex?'Examen':J.crono?'Contrarreloj':J.rp?'Test de errores':TA[J.t].n,z:J.rp?'':J.z,b:J.b,n:J.h,f:u,fn:u.map(dicho),inc});if(J.ex&&!inc){const k='t.'+J.z,n=10*J.b/J.h;D.ex[k]={u:n,m:Math.max(n,D.ex[k]?.m||0)};save()}}
+function tacaba(){clearInterval(reloj);J.rec=J.crono?record():0;tanota(false);go({v:'tfin'})}
+const record=()=>Math.max(0,...D.h.filter(h=>h.m===TAB&&h.a==='Contrarreloj'&&h.z===zonaT()).map(h=>h.b));
+function tecla(t){const q=J?.q;if(V.v!=='tjug'||!q||q.o||q.ok!=null)return;if(t==='b')q.v=q.v.slice(0,-1);else if(t==='k'){if(q.v)return tresp(q.v)}else if(q.v.length<3)q.v+=t;
+ if(J.crono&&q.v.length>=String(q.r).length)return tresp(q.v);const e=$('#vt');if(e)e.textContent=q.v||'?'}
 // AGENDA Y AVISOS. i: id, k: Examen, Deberes, Otro o Aviso, x: texto, f: fecha (en un aviso, hasta cuándo), h: hecho, t: última modificación
 const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dia=f=>{const[a,b,c]=f.split('-');return new Date(a,b-1,c)},faltan=f=>Math.round((dia(f)-dia(iso()))/864e5);
@@ -228,7 +260,7 @@ const toca_=n=>{n.t=Date.now();D.np[n.i]=n.t;save();sinc()};
 const agenda=()=>D.no.filter(n=>n.k!=='Aviso'&&n.f&&(faltan(n.f)>=0||!n.h&&faltan(n.f)>-8)).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
 // Los avisos solo los escribe el adulto: el servidor rechaza los que llegan sin su clave
 function avisos(){const l=D.no.filter(n=>n.k==='Aviso'&&(adu||D.vi[n.i]!==n.t)).sort((a,b)=>b.t-a.t).map(n=>({x:esc(n.x).replace(/\n/g,'<br>'),c:'#FFC93C',i:'bell',b:adu?['edita',n.i,'Cambiar']:['visto',n.i,'Visto']}));
- const f=fallos('c').length+fallos('p').length,m=fallos('p').length>=fallos('c').length?'p':'c';if(f)l.push({x:`<b>Social Science:</b> ${f} ${f===1?'pregunta':'preguntas'} para repasar.`,c:'#FF8F8F',i:'redo',b:['rep',m,'Repasar']});return l}
+ const f=fallos('c').length+fallos('p').length,m=fallos('p').length>=fallos('c').length?'p':'c';if(f)l.push({x:`<b>Social Science:</b> ${f} ${f===1?'pregunta':'preguntas'} para repasar.`,c:'#FF8F8F',i:'redo',b:['rep',m,'Repasar']});const g=fallos('t').length;if(g)l.push({x:`<b>Matemáticas:</b> ${g} ${g===1?'multiplicación':'multiplicaciones'} para repasar.`,c:'#FFB25E',i:'redo',b:['trep','','Repasar']});return l}
 // ESTADÍSTICAS
 const dt=t=>iso(new Date(t));
 function racha(){const s=new Set(D.h.map(h=>dt(h.t)));const d=new Date();if(!s.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -248,7 +280,8 @@ function calendario(){const[a,b]=CAL.m.split('-'),p=new Date(a,b-1,1),h=(p.getDa
  <div class="fl" style="margin:16px 0 10px"><b class="gr">${dia(CAL.d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</b><button class="pill" data-a="nota">+ Añadir</button></div>
  ${hd.length||libre(CAL.d)?`<div class="col">${libre(CAL.d)?filaL(libre(CAL.d)):''}${hd.map(n=>fila(n)).join('')}</div>`:'<p class="sec">No hay nada apuntado este día.</p>'}${pr.length||lp.length?`<h2>Próximamente</h2><div class="col">${[...pr.map(n=>[n.f,fila(n,1)]),...lp.map(l=>[l.a,filaL(l)])].sort((x,y)=>x[0]<y[0]?-1:1).map(x=>x[1]).join('')}</div>`:''}`}
 // ASIGNATURAS. n: nombre, a: pantalla que abre, i: icono, c: color, t: temas (como se guardan en el registro). Para añadir una, basta otra línea y su pantalla
-const ASIG=[{n:'Social Science',a:'soc',i:'globe',c:'#6BC5FF',t:[M.c.n,M.p.n]}];
+const ASIG=[{n:'Social Science',a:'soc',i:'globe',c:'#6BC5FF',t:[M.c.n,M.p.n]},
+ {n:'Matemáticas',a:'mat',i:'mult',c:'#FFC93C',t:[TAB],s:'Tablas de multiplicar'}];
 const deTema=m=>ASIG.find(a=>a.t.includes(m))||{n:'Otras',c:'#B79CFF',i:'star',t:[]};
 const cuenta_=H=>{const b=H.reduce((s,h)=>s+h.b,0),n=H.reduce((s,h)=>s+h.n,0);return{n,r:H.length,p:n?Math.round(100*b/n):0}};
 const fecha_=t=>{const n=faltan(dt(t));return n===0?'Hoy':n===-1?'Ayer':new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})};
@@ -259,7 +292,7 @@ home(){const av=avisos();
  <h1 tabindex="-1" style="margin-bottom:14px">${D.ap?`¡Hola, ${esc(D.ap)}!`:'¡Hola!'}</h1>
  ${adu?`<div class="fl" style="margin-bottom:12px"><h2 class="gr" style="margin:0">Avisos</h2><button class="pill" data-a="nota" data-v="Aviso">+ Escribir aviso</button></div>`:av.length?'<h2 style="margin-top:0">Avisos</h2>':''}${adu&&!av.length?'<p class="card sec">No hay avisos. Lo que escribas aquí saldrá en sus dispositivos.</p>':''}
  ${av.length?`<div class="col" style="gap:8px">${av.map(a=>`<div class="av" style="--c:${a.c}"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC[a.i]}</svg><p class="gr">${a.x}</p>${a.b?`<button class="ab" data-a="${a.b[0]}" data-v="${a.b[1]}">${a.b[2]}</button>`:''}</div>`).join('')}</div>`:''}
- <h2>Asignaturas</h2><div class="col">${ASIG.map(a=>`<button class="row" style="--c:${a.c}" data-a="${a.a}">${ic(a.i)}<span class="gr"><b style="font-size:20px">${a.n}</b><span class="sec">${a.t.length} actividades</span></span></button>`).join('')}</div>
+ <h2>Asignaturas</h2><div class="col">${ASIG.map(a=>`<button class="row" style="--c:${a.c}" data-a="${a.a}">${ic(a.i)}<span class="gr"><b style="font-size:20px">${a.n}</b><span class="sec">${a.s||a.t.length+' actividades'}</span></span></button>`).join('')}</div>
  <h2>Agenda</h2>${calendario()}
  ${NUBE&&!clave?`<button class="row" style="margin-top:16px" data-a="nube"><span class="gr"><b>Progreso compartido</b><span class="sec">Sin conectar: solo se guarda en este dispositivo</span></span></button>`:''}`},
 soc(){return bar('Social Science')+`<h2 tabindex="-1" style="margin-top:4px">El mapa de España</h2> <div class="col two">${['c','p'].map(m=>{const t=M[m].ids.filter(i=>sabida(m,i)).length;return `<button class="hero" data-a="menu" data-v="${m}">${mapa(m,{mini:1,fill:i=>sabida(m,i)?color(m,i):''})}<span class="fl"><span class="gr"><b>${M[m].n}</b>${M[m].s}</span><span class="nota">${t?`${t} de ${M[m].ids.length}`:'Empieza'}</span></span></button>`}).join('')}</div>`},
@@ -267,6 +300,28 @@ asig(){const a=ASIG[V.i],H=D.h.filter(h=>a.t.includes(h.m)),T=cuenta_(H);
  return bar(a.n,'cuenta')+`<h1 tabindex="-1" style="margin-bottom:4px">${T.n?T.p+' % de aciertos':'Sin empezar'}</h1>${T.n?`<p class="sec">${T.r} ${T.r===1?'ejercicio':'ejercicios'} y ${T.n} preguntas</p>`:'<p class="sec">Cuando hagas algún ejercicio, aquí verás cómo te va.</p>'}
  ${a.t.map(t=>{const h=H.filter(x=>x.m===t);if(!h.length)return'';const A=[...new Set(h.map(x=>x.a.replace(' (sin acabar)','')))],f={};h.forEach(x=>(x.fn||[]).forEach(q=>f[q]=(f[q]||0)+1));const pe=Object.entries(f).sort((x,y)=>y[1]-x[1]).slice(0,5);
   return `<h2>${t}</h2><div class="card bs">${A.map(n=>{const c=cuenta_(h.filter(x=>x.a.replace(' (sin acabar)','')===n));return `<div class="bl"><span>${esc(n)}</span><span class="pr"><i style="width:${c.p}%;background:${a.c}"></i></span><b>${c.p} %</b></div>`}).join('')}${pe.length?`<p><span class="sec">Lo que más cuesta:</span> ${pe.map(([q,v])=>`${esc(q)} (${v})`).join(', ')}</p>`:''}</div>`}).join('')}`},
+mat(){const H=hechosT(),f=fallos('t').length,R=record(),e=D.ex['t.'+zonaT()];
+ return bar('Matemáticas')+`<h2 tabindex="-1" style="margin-top:4px">Tablas de multiplicar</h2><p class="sec">¿Qué tablas quieres practicar?</p>
+ <div class="tb" role="group" aria-label="Tablas">${[1,2,3,4,5,6,7,8,9,10].map(x=>`<button data-a="tabla" data-v="${x}" aria-pressed="${D.ta.includes(x)}">${x}</button>`).join('')}<button class="to" data-a="tabla" data-v="0" aria-pressed="${!D.ta.length}">Todas</button></div>
+ <button class="row" style="--c:#FFC93C" data-a="tver" data-v="${tablas()[0]}">${ic('eye')}<span class="gr"><b>Estudia la tabla</b><span class="sec">Mírala, tápala y compruébate</span></span></button>
+ <h2>Practica</h2><div class="col">${Object.entries(TA).map(([a,A])=>`<button class="row" style="--c:${A.c}" data-a="tjugar" data-v="${a}">${ic(A.i)}<span class="gr"><b>${A.n}</b><span class="sec">${A.s}</span></span><span class="nota">${H.filter(h=>D.ok[`t.${a}.${h}`]===1).length} de ${H.length}</span></button>`).join('')}
+ <button class="row" style="--c:#FF8A6B" data-a="tcrono">${ic('clock')}<span class="gr"><b>Contrarreloj</b><span class="sec">Todas las que puedas en un minuto</span></span><span class="nota">${R?'Récord: '+R:'Empieza'}</span></button></div>
+ <h2>Ponte a prueba</h2><button class="row" style="--c:#B79CFF" data-a="texam">${ic('star')}<span class="gr"><b>Examen</b><span class="sec">${Math.min(20,H.length)} preguntas, sin corrección hasta el final</span></span><span class="nota">${e?'Mejor: '+n10(e.m):'Empieza'}</span></button>
+ <h2>Repasa</h2><button class="row" style="--c:#FF8F8F" data-a="trep" ${f?'':'disabled'}>${ic('redo')}<span class="gr"><b>Test de errores</b><span class="sec">${f?`${f} ${f===1?'multiplicación pendiente':'multiplicaciones pendientes'}`:'Aquí saldrá lo que falles'}</span></span></button>
+ <h2>Las que ya te sabes</h2><div class="card">${(()=>{const k=(x,y)=>D.ok[`t.esc.${x}x${y}`]===1,N=[1,2,3,4,5,6,7,8,9,10],t=N.reduce((s,x)=>s+N.filter(y=>k(x,y)).length,0);return `<div class="gt" role="img" aria-label="${t} de 100 multiplicaciones sabidas"><b>×</b>${N.map(y=>`<b>${y}</b>`).join('')}${N.map(x=>`<b>${x}</b>`+N.map(y=>k(x,y)?`<span class="s" style="background:${COL[x%6]}">${x*y}</span>`:'<span></span>').join('')).join('')}</div><p class="sec" style="margin-top:10px">${t} de 100. Cada casilla aparece al acertarla en «Escribe el resultado», en el Contrarreloj o en el Examen.</p>`})()}</div>`},
+tver(){const x=V.x,N=[1,2,3,4,5,6,7,8,9,10];return bar('Estudia la tabla','mat')+`<div class="tb" role="group" aria-label="Tabla">${N.map(t=>`<button data-a="tver" data-v="${t}" aria-pressed="${t===x}">${t}</button>`).join('')}</div><h1 tabindex="-1" style="margin:6px 0 14px">Tabla del ${x}</h1>
+ <div class="tv">${N.map(y=>`<button data-a="destapa" data-v="${y}" ${V.o?'':'disabled'}><span>${x} × ${y} =</span><b>${V.o&&!V.o.includes(y)?'?':x*y}</b></button>`).join('')}</div>
+ <div class="col two" style="margin-top:18px"><button class="big ${V.o?'alt':''}" data-a="tapa">${V.o?'Enseñar resultados':'Tapar resultados'}</button><button class="big ${V.o?'':'alt'}" data-a="practica" data-v="${x}">Practicar esta tabla</button></div>${V.o?'<p class="sec" style="margin-top:12px">Di el resultado y toca para comprobarlo.</p>':''}`},
+tjug(){const q=J.q,fin=q.ok!=null&&!J.ex,c=J.crono,ve=fin&&!q.ok?q.r:q.v||'?',h=`<span id="vt" class="${fin?(q.ok?'si':'no'):''}">${q.o&&!fin?'?':ve}</span>`;
+ return `<div class="bar"><button class="pill" data-a="tsalir">Salir</button><span class="pr"><i id="${c?'cr':''}" style="width:${c?Math.max(0,J.fin-Date.now())/600:100*J.n/J.ks.length}%"></i></span><span class="sec" id="${c?'sg':''}">${c?Math.max(0,Math.ceil((J.fin-Date.now())/1000))+' s':`${J.n+1} de ${J.ks.length}`}</span></div>
+ ${c?`<p class="sec" style="text-align:center">Aciertos: <b>${J.b}</b></p>`:J.ks[J.n].rep?'<p class="sec" style="text-align:center">Otra vez, para que se te quede</p>':''}
+ <h1 class="mu" tabindex="-1" aria-live="polite">${q.a==='fal'?`${q.x} × ${h} = ${q.x*q.y}`:`${q.x} × ${q.y} = ${h}`}</h1>
+ ${q.o?`<div class="ops gr4">${q.o.map(o=>`<button class="op ${fin?(o===q.r?'good':o===+q.v?'bad':''):''}" data-a="tresp" data-v="${o}" ${fin?'disabled':''}>${o}</button>`).join('')}</div>`:fin&&!q.ok&&!c?'':`<div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="tecla" data-v="${n}">${n}</button>`).join('')}<button data-a="tecla" data-v="b" aria-label="Borrar">⌫</button><button data-a="tecla" data-v="0">0</button><button class="okb" data-a="tecla" data-v="k" aria-label="Comprobar"><svg class="mi" viewBox="0 0 24 24">${IC.ok}</svg></button></div>`}
+ ${fin&&!q.ok&&!c?`<div class="fb bad" role="status"><b>${q.x} × ${q.y} = ${q.x*q.y}</b>${q.v!==''?`<p>Has puesto ${esc(q.v)}.</p>`:''}<p>Truco: ${pista(q.x,q.y)}</p></div><button class="big" id="seg" data-a="tsig">Seguir</button>`:fin&&q.ok&&!c?'<p class="bie" role="status">¡Bien!</p>':''}`},
+tfin(){const u=[...new Set(J.f)],todo=J.h&&J.b===J.h;return `<h1 tabindex="-1" style="margin:10px 0 4px">${J.ex?`Nota: ${n10(10*J.b/J.h)}`:J.crono?`${J.b} ${J.b===1?'acierto':'aciertos'}`:`${J.b} de ${J.h}`}</h1>
+ <p style="font-size:18px;margin-bottom:16px">${J.crono?(J.b>J.rec&&J.b?(J.rec?`¡Nuevo récord! El anterior era ${J.rec}.`:'Este es tu primer récord.'):J.rec?`Tu récord es ${J.rec}.`:'Prueba primero con una sola tabla.'):J.ex?`${J.b} de ${J.h} bien. ${J.z}.`:todo?'¡Todas bien!':J.b>=J.h*.7?'¡Muy bien! Ya casi las tienes.':'Vas aprendiendo. Estudia la tabla y repite.'}</p>
+ ${u.length?`<div class="card" style="margin-bottom:16px"><b>Para repasar</b>${u.map(k=>{const[x,y]=xy(k),d=J.det.find(z=>z[0]===k);return `<p style="margin-top:6px"><strong>${x} × ${y} = ${x*y}</strong>${d&&J.ex?` <span class="sec">${d[0].includes('.fal.')?`Pusiste ${x} × ${esc(d[1])}`:`Pusiste ${esc(d[1])}`}</span>`:''}</p>`}).join('')}</div>`:''}
+ <div class="col"><button class="big" data-a="${J.rp?(fallos('t').length?'trep':'mat'):J.ex?(u.length?'trep':'texam'):J.crono?'tcrono':'tjugar'}" data-v="${J.t||''}">${J.rp?(fallos('t').length?'Seguir repasando':'Terminar'):J.ex?(u.length?'Repasar los fallos':'Repetir el examen'):'Otra vez'}</button><button class="big alt" data-a="mat">Volver a las tablas</button></div>`},
 nota(){const n=V.i&&D.no.find(n=>n.i===V.i),av=(n?n.k:V.k)==='Aviso';
  return bar(av?(n?'Cambiar aviso':'Escribir aviso'):(n?'Cambiar':'Añadir a la agenda'))+`<form id="fn" class="col">${av?'':`<div class="chips" role="radiogroup" aria-label="Tipo" style="margin:0">${Object.keys(KN).map((k,i)=>`<label class="pill rb"><u class="pt" style="background:${KN[k]}"></u><input type="radio" name="k" value="${k}" ${(n?n.k===k:!i)?'checked':''}>${k}</label>`).join('')}</div>`}
  <label><span class="sec">${av?'Aviso':'¿Qué hay que recordar?'}</span>${av?`<textarea id="nx" maxlength="300" rows="4">${n?esc(n.x):''}</textarea>`:`<input id="nx" maxlength="120" autocomplete="off" value="${n?esc(n.x):''}">`}</label>
@@ -314,16 +369,19 @@ fin(){const n=P.res.filter(Boolean).length,t=P.ks.length,m=P.t.m,r={},nt=10*n/t;
  `<div class="col">${P.rep?(fallos(m).length?`<button class="big" data-a="rep" data-v="${m}">Seguir repasando</button>`:''):P.ex?`<button class="big" data-a="${mal.length?'rep':'examen'}" data-v="${m}">${mal.length?'Repasar los fallos':'Repetir el examen'}</button>`:`<button class="big" data-a="jugar" data-v="${P.t.a}">Otra ronda</button>`}<button class="big alt" data-a="menu" data-v="${m}">Volver a las actividades</button></div>`}};
 function draw(q){document.documentElement.classList.toggle('clar',!!D.clar);$('#app').innerHTML=S[V.v]();ro.disconnect();if($('#mapa')){ro.observe($('#mapa'));vista()}if(!q){scrollTo(0,0);($('#t')||$('h1'))?.focus({preventScroll:true})}}
 function go(v){V=v;draw()}
-const A={sinclave(){D.sin=1;save();go({v:'home'})},asig:i=>go({v:'asig',i:+i}),soc:()=>go({v:'soc'}),cuenta:()=>go({v:'cuenta'}),nota:k=>go({v:'nota',k}),edita:i=>go({v:'nota',i}),visto(i){D.vi[i]=D.no.find(n=>n.i===i).t;save();draw(1)},
+const A={mat:()=>go({v:'mat'}),tabla(x){x=+x;D.ta=!x?[]:D.ta.includes(x)?D.ta.filter(t=>t!==x):[...D.ta,x].sort((a,b)=>a-b);save();draw(1);$(`[data-a=tabla][data-v="${x}"]`)?.focus({preventScroll:true})},
+ tver:x=>go({v:'tver',x:+x,o:V.v==='tver'&&V.o?[]:null}),tapa(){V.o=V.o?null:[];draw(1)},destapa(y){y=+y;V.o=V.o.includes(y)?V.o.filter(z=>z!==y):[...V.o,y];draw(1);$(`[data-a=destapa][data-v="${y}"]`)?.focus({preventScroll:true})},practica(x){D.ta=[+x];save();tempieza('ele',orden('ele'))},
+ tjugar:a=>tempieza(a,mix(orden(a).slice(0,10))),tcrono:()=>tempieza('',crono(),{crono:1}),texam:()=>tempieza('',mix(hechosT()).slice(0,20).map((h,i)=>`t.${i%4===3?'fal':'esc'}.${h}`),{ex:1}),
+ trep(){const f=fallos('t');f.length?tempieza('',mix(f).slice(0,10),{rp:1}):go({v:'mat'})},tresp,tsig:tsigue,tecla,tsalir(){clearInterval(reloj);tanota(true);go({v:'mat'})},sinclave(){D.sin=1;save();go({v:'home'})},asig:i=>go({v:'asig',i:+i}),soc:()=>go({v:'soc'}),cuenta:()=>go({v:'cuenta'}),nota:k=>go({v:'nota',k}),edita:i=>go({v:'nota',i}),visto(i){D.vi[i]=D.no.find(n=>n.i===i).t;save();draw(1)},
  dia(f){CAL.d=f;draw(1);$(`[data-a=dia][data-v="${f}"]`)?.focus({preventScroll:true})},mes(k){CAL.m=mesDe(CAL.m,+k);CAL.d=CAL.m===iso().slice(0,7)?iso():CAL.m+'-01';draw(1);$(`[data-a=mes][data-v="${k}"]`)?.focus({preventScroll:true})},hoy(){CAL.d=iso();CAL.m=CAL.d.slice(0,7);draw(1)},
  adulto:()=>{adm='';go({v:'adulto'})},siadu(){adu='vista-previa';try{localStorage.setItem(KEY+'-adulto',adu)}catch(e){}draw(1)},noadu(){olvida();draw(1)},hecho(i){const n=D.no.find(n=>n.i===i);n.h=n.h?0:1;toca_(n);draw(1)},borra(i){D.no=D.no.filter(n=>n.i!==i);D.np[i]=Date.now();save();sinc();go({v:'home'})},nube:()=>go({v:'nube'}),sinc:()=>{sinc();draw(1)},descon(){clave='';nube='';try{localStorage.removeItem(KEY+'-clave')}catch(e){}draw(1)},home:()=>go({v:'home'}),menu:m=>go({v:'menu',m}),tema(){D.clar=!D.clar;save();draw(1)},nom(){D.nom=!D.nom;save();draw(1)},
  zona(z){D.z=z;save();V.sel=null;Z=inicio(V.m);draw(1)},exp(m){V={v:'exp',m};Z=inicio(m);draw()},jugar:a=>jugar(V.m||P.t.m,a),rep:repaso,examen,op:resp,seg:seguir,salir:()=>{cierra();go({v:'menu',m:P.t.m})},zm:k=>zoom(+k)};
 document.addEventListener('click',e=>{if(e.target.closest?.('#mapa.tap')){const r=mov<=8&&e.detail&&pieza(e.clientX,e.clientY);if(r)toca(r);return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fa'){D.ap=$('#na').value.trim();save();draw(1);return}if(e.target.id==='fd'){const v=$('#ka').value.trim();if(!v)return;adu=v;adm='';try{localStorage.setItem(KEY+'-adulto',v)}catch(x){}$('#ka').blur();sinc();draw(1);return}if(e.target.id==='fn'){const x=$('#nx').value.trim(),f=$('#nf')?.value||'',k=$('[name=k]:checked')?.value||'Aviso';if(!x||!f&&k!=='Aviso'){$('#ne').textContent=!x?'Escribe qué hay que recordar.':'Elige un día.';(x?$('#nf'):$('#nx')).focus();return}
  let n=V.i&&D.no.find(n=>n.i===V.i);if(n)Object.assign(n,{k,x,f});else{n={i:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),k,x,f,h:0};D.no.push(n)}if(k!=='Aviso'){CAL.d=f;CAL.m=f.slice(0,7)}toca_(n);go({v:'home'});return}if(e.target.id==='fk'){const v=$('#k').value.trim();if(!v)return;clave=v;try{localStorage.setItem(KEY+'-clave',v)}catch(x){}Object.keys(D.ok).forEach(k=>D.pk[k]=1);sinc().then(()=>{if(/^Guardado/.test(nube)&&!D.sin){D.sin=1;save();if(V.v==='nube')return go({v:'home'})}if(/no coincide|Falta escribir/.test(nube)){clave='';try{localStorage.removeItem(KEY+'-clave')}catch(x){}}if(V.v==='nube')draw(1)});draw(1);return}const v=$('#t').value.trim();if(v)resp(v)});
-document.addEventListener('keydown',e=>{const r=e.target.dataset?.r;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(r);$(`[data-r="${r}"]`)?.focus()}});
+document.addEventListener('keydown',e=>{if(V.v==='tjug'&&!J.q.o&&J.q.ok==null&&!e.ctrlKey&&!e.metaKey&&(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Enter'&&!e.target.closest?.('.bar button'))){e.preventDefault();tecla(e.key==='Backspace'?'b':e.key==='Enter'?'k':e.key);return}const r=e.target.dataset?.r;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(r);$(`[data-r="${r}"]`)?.focus()}});
 const H=window.claude?.hot;H?.snapshot?.(()=>({V,P,Z}));
-const boot=d=>{if(d?.V&&S[d.V.v]){V=d.V;P=d.P;Z=d.Z||Z}else if(NUBE&&!clave&&!D.sin)V={v:'nube'};draw(1)};
+const boot=d=>{if(d?.V&&S[d.V.v]&&!/^t(jug|fin)$/.test(d.V.v)){V=d.V;P=d.P;Z=d.Z||Z}else if(NUBE&&!clave&&!D.sin)V={v:'nube'};draw(1)};
 H?.ready?H.ready(boot):boot(H?.data);
 addEventListener('online',sinc);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});sinc();
 }</script></body></html>
