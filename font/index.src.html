@@ -123,6 +123,10 @@ const net=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').rep
 // Progreso: solo en este dispositivo. ok['c.loc.01']=1 acertada la última vez, 0 fallada
 let D={ok:{},z:'todas',clar:0,nom:1,ex:{},t:{},pk:{},pr:[],h:[],no:[],np:{},ap:'',vi:{},ta:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+// PUESTA A CERO: los resultados anteriores a este momento se borran del dispositivo y se ignoran si llegan de la hoja. Agenda y avisos no se tocan
+const CERO=Date.parse('2026-12-19T11:59:00+01:00');
+const examenes=h=>{for(const x of h)if(x.a==='Examen'&&x.t>CERO){const q=x.m===TAB?'t.'+x.z:x.m===M.c.n?'c':'p.'+(ZONAS.find(y=>y[1]===x.z)||[])[0],u=Math.round(100*x.b/x.n)/10;if(q==='c'||!q.endsWith('undefined'))D.ex[q]={u,m:Math.max(u,D.ex[q]?D.ex[q].m:0)}}};
+function aCero(){if(D.cero===CERO)return;for(const k of Object.keys(D.ok))if(!(D.t[k]>CERO)){delete D.ok[k];delete D.t[k];delete D.pk[k]}D.h=D.h.filter(x=>x.t>CERO);D.pr=D.pr.filter(x=>x.t>CERO);D.ex={};examenes(D.h);D.cero=CERO;save()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 let V={v:'home'},P=null;
 // SINCRONIZACIÓN (solo en la app instalada): manda lo pendiente a la hoja de Google y recoge lo de los demás dispositivos
@@ -141,8 +145,8 @@ async function sinc(){if(!NUBE||!clave||ocup||!navigator.onLine)return;ocup=1;nu
  try{const c=new AbortController(),to=setTimeout(()=>c.abort(),30000);const x=await(await fetch(NUBE,{method:'POST',body:JSON.stringify({clave,adulto:adu,dis:aparato(),est,ron:D.pr,not}),signal:c.signal})).json();clearTimeout(to);
   if(!x.ok)nube={clave:'La clave no coincide con la de la hoja.',sinclave:'Falta escribir la clave en la hoja, en la pestaña Ajustes.',espera:'Demasiados intentos. Prueba dentro de 10 minutos.'}[x.error]||'No se ha podido guardar. Se reintentará.';
   else{for(const k in est)if((D.t[k]||1)===est[k][1])delete D.pk[k];D.pr=D.pr.filter(y=>!ids.includes(y.id));
-   for(const k in x.est){const[v,t]=x.est[k];if(!(k in D.ok)||t>(D.t[k]||0)){D.ok[k]=v;D.t[k]=t;delete D.pk[k]}}
-   for(const k in x.ex){const[n,z]=k.split('|'),q=n===TAB?'t.'+z:n===M.c.n?'c':'p.'+(ZONAS.find(y=>y[1]===z)||[])[0],b=D.ex[q];if(q==='c'||!q.endsWith('undefined'))D.ex[q]={u:x.ex[k],m:Math.max(x.ex[k],b?b.m:0)}}
+   for(const k in x.est){const[v,t]=x.est[k];if(t>CERO&&(!(k in D.ok)||t>(D.t[k]||0))){D.ok[k]=v;D.t[k]=t;delete D.pk[k]}}
+   if(x.his){x.his=x.his.filter(h=>h.t>CERO);examenes(x.his)}
    if(adu&&'ad'in x){if(x.ad)adm='';else{adm='La clave de adulto no coincide o falta en la hoja (pestaña Ajustes).';olvida()}}
    if(x.not){for(const n of not)if(D.np[n.i]===n.t)delete D.np[n.i];D.no=[...x.not.filter(n=>!D.np[n.i]),...D.no.filter(n=>D.np[n.i])]}
    if(x.his){const v=new Set(x.his.map(h=>h.id));D.h=[...x.his,...D.h.filter(h=>!v.has(h.id))].sort((a,b)=>a.t-b.t).slice(-400)}
@@ -405,7 +409,7 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fa')
  let n=V.i&&D.no.find(n=>n.i===V.i);if(n)Object.assign(n,{k,x,f});else{n={i:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),k,x,f,h:0};D.no.push(n)}if(k!=='Aviso'){CAL.d=f;CAL.m=f.slice(0,7)}toca_(n);go({v:'home'});return}if(e.target.id==='fk'){const v=$('#k').value.trim();if(!v)return;clave=v;try{localStorage.setItem(KEY+'-clave',v)}catch(x){}Object.keys(D.ok).forEach(k=>D.pk[k]=1);sinc().then(()=>{if(/^Guardado/.test(nube)&&!D.sin){D.sin=1;save();if(V.v==='nube')return go({v:'home'})}if(/no coincide|Falta escribir/.test(nube)){clave='';try{localStorage.removeItem(KEY+'-clave')}catch(x){}}if(V.v==='nube')draw(1)});draw(1);return}const v=$('#t').value.trim();if(v)resp(v)});
 document.addEventListener('keydown',e=>{if(V.v==='tjug'&&!J.q.o&&J.q.ok==null&&!e.ctrlKey&&!e.metaKey&&(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Enter'&&!e.target.closest?.('.bar button'))){e.preventDefault();tecla(e.key==='Backspace'?'b':e.key==='Enter'?'k':e.key);return}const r=e.target.dataset?.r;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(r);$(`[data-r="${r}"]`)?.focus()}});
 const H=window.claude?.hot;H?.snapshot?.(()=>({V,P,Z}));
-const boot=d=>{if(d?.V&&S[d.V.v]&&!/^t(jug|fin)$/.test(d.V.v)){V=d.V;P=d.P;Z=d.Z||Z}else if(NUBE&&!clave&&!D.sin)V={v:'nube'};draw(1)};
+const boot=d=>{aCero();if(d?.V&&S[d.V.v]&&!/^t(jug|fin)$/.test(d.V.v)){V=d.V;P=d.P;Z=d.Z||Z}else if(NUBE&&!clave&&!D.sin)V={v:'nube'};draw(1)};
 H?.ready?H.ready(boot):boot(H?.data);
 addEventListener('online',sinc);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});sinc();
 }</script></body></html>
