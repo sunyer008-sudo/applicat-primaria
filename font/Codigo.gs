@@ -9,7 +9,10 @@ var CAB = {
   'Agenda': ['Tipo', 'Texto', 'Fecha', 'Hecho', 'Id', 'Huella', 'Marca']
 };
 
-// Crea la pestaña si falta. En «Agenda» se puede escribir a mano: Tipo (Examen, Deberes, Otro o Aviso), Texto y Fecha.
+// Una palabra con mayúscula inicial: Examen, Deberes, Trabajo, Excursión, Fiesta, Otro, Aviso…
+var TIPO = /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,14}$/;
+
+// Crea la pestaña si falta. En «Agenda» se puede escribir a mano: Tipo, Texto y Fecha (los avisos no llevan fecha).
 function hoja(h, n) {
   var s = h.getSheetByName(n);
   if (s) return s;
@@ -114,7 +117,7 @@ function agenda(h, cambios, ahora, ad) {
   var fecha = function (v) { if (v instanceof Date) return Utilities.formatDate(v, zona, 'yyyy-MM-dd'); var m = /^\d{4}-\d\d-\d\d$/.exec(String(v)); return m ? m[0] : ''; };
   var hue = function (o) { return [o.k, o.x, o.f, o.h].join('|'); };
   var l = (n0 > 0 ? s.getRange(2, 1, n0, 7).getValues() : []).filter(function (f) { return String(f[1]).trim(); }).map(function (f, j) {
-    var k = String(f[0]).trim(), o = { k: ['Examen', 'Deberes', 'Otro', 'Aviso'].indexOf(k) < 0 ? (f[2] ? 'Otro' : 'Aviso') : k, x: String(f[1]).slice(0, 300), f: fecha(f[2]), h: /^s/i.test(String(f[3])) ? 1 : 0, i: String(f[4]), t: Number(f[6]) || 0 };
+    var k = String(f[0]).trim(), o = { k: TIPO.test(k) ? k : (f[2] ? 'Otro' : 'Aviso'), x: String(f[1]).slice(0, 300), f: fecha(f[2]), h: /^s/i.test(String(f[3])) ? 1 : 0, i: String(f[4]), t: Number(f[6]) || 0 };
     if (!o.i) { o.i = 'h' + ahora.toString(36) + j; sucio = true; }
     if (String(f[5]) !== hue(o)) { o.t = ahora; sucio = true; }   // escrito o cambiado a mano en la hoja
     return o;
@@ -127,7 +130,7 @@ function agenda(h, cambios, ahora, ad) {
     if (!ad && (c.k === 'Aviso' || (j >= 0 && l[j].k === 'Aviso'))) return;
     sucio = true;
     if (c.del) { if (j >= 0) l.splice(j, 1); return; }
-    var o = { k: ['Examen', 'Deberes', 'Otro', 'Aviso'].indexOf(c.k) < 0 ? 'Otro' : c.k, x: String(c.x || '').slice(0, 300), f: fecha(c.f), h: c.h ? 1 : 0, i: i, t: t };
+    var o = { k: TIPO.test(c.k) ? c.k : 'Otro', x: String(c.x || '').slice(0, 300), f: fecha(c.f), h: c.h ? 1 : 0, i: i, t: t };
     if (j >= 0) l[j] = o; else l.push(o);
   });
   if (sucio) {
