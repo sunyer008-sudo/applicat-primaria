@@ -62,9 +62,9 @@ textarea{display:block;width:100%;margin-top:6px;padding:12px 18px;border-radius
 .mu{font-size:clamp(38px,12vw,60px);text-align:center;margin:22px 0;font-weight:700;white-space:nowrap}.mu span{display:inline-block;min-width:1.5em;padding:0 .15em;border-radius:18px;background:var(--s2)}.mu .si{background:var(--ok);color:#10261c}.mu .no{background:var(--no);color:#2c0a0a}.clar .mu .si,.clar .mu .no{color:#fff}
 .gr4 .op{min-height:74px;font-size:28px;text-align:center}.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:380px;margin:auto}.kp button{height:64px;border-radius:20px;background:var(--sf);border:2px solid var(--bd);box-shadow:0 4px 0 var(--ed);font-size:26px;font-weight:600;text-align:center;padding:0;touch-action:manipulation}.kp button:active{transform:translateY(3px);box-shadow:none}.kp .okb{background:var(--pr);border-color:var(--pr);color:#fff;display:grid;place-items:center}.bie{text-align:center;font-size:22px;font-weight:700;margin-top:16px;color:var(--ok)}
 .fle{width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);text-align:center;font-size:22px;line-height:1;padding:0}.cal .ab{color:var(--sec)}.ag span.ab{display:grid;place-items:center;pointer-events:none}
-body.ap{--g:10px}body.ap #app{max-width:none;width:var(--aw);height:var(--ah);padding:8px;display:grid;grid-template-columns:var(--mw) minmax(0,1fr);grid-auto-rows:min-content;column-gap:14px;align-content:start;overflow-y:auto;margin:0}
+@media(max-width:599px) and (orientation:portrait){.zm{flex-direction:column-reverse;right:6px;top:6px;gap:5px}.zm button{width:38px;height:38px}}
+body.ap{--g:10px}body.ap #app{max-width:none;width:100%;height:var(--ah);padding:8px;display:grid;grid-template-columns:var(--mw) minmax(0,1fr);grid-auto-rows:min-content;column-gap:14px;align-content:start;overflow-y:auto;margin:0}
 body.ap #app>*{grid-column:2}body.ap #app>.map{grid-column:1;grid-row:1/span 30;width:var(--mw);margin:0;align-self:start;position:sticky;top:0}body.ap .bar{margin-bottom:8px}body.ap .q{font-size:20px;margin-bottom:10px}body.ap .ops{gap:8px}body.ap .op{min-height:50px}body.ap .fb{margin:10px 0;padding:10px 14px}body.ap .chips{margin:4px 0 10px;gap:6px}body.ap .chips .pill{padding:6px 12px;font-size:14px}
-body.gir{position:fixed;inset:0;overflow:hidden}body.gir #app{position:absolute;top:0;left:0;transform-origin:0 0;transform:translateX(var(--ah)) rotate(90deg)!important}
 @media(min-width:640px){.ts{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
 </style></head><body><main id="app"></main>
@@ -173,7 +173,7 @@ function mapa(m,{cls=()=>'',fill=()=>'',tap=0,etq=[],aria=0,ring='',mini=0}={}){
  const one=i=>{const c=cls(i),f=fill(i),at=`class="r ${c}" ${f?`style="fill:${f}"`:''} data-r="${i}" ${aria?`tabindex="0" role="button" aria-label="${it(m,i).n}"`:''}`;
   return m==='c'&&COM[i].cd?`<circle cx="${g[i].c[0]}" cy="${g[i].c[1]-(i==='19'?4:0)}" r="9" ${at}/>`:`<path d="${g[i].d}" ${at}/>`};
  const s=`<svg viewBox="${BASE[m].x} ${BASE[m].y} ${BASE[m].w} ${BASE[m].h}" ${mini?'aria-hidden="true"':`id="mapa" class="${tap?'tap':''}" data-m="${m}" data-e="${etq.join()}" role="group" aria-label="Mapa de España"`}><path class="vec" d="${G.vec}"/><rect class="mk" x="${G.marco[0]}" y="${G.marco[1]}" width="${G.marco[2]-G.marco[0]}" height="${G.marco[3]-G.marco[1]}" rx="10" style="fill:var(--sea)"/>${or.map(one).join('')}${m==='p'?`<path class="mesh" d="${G.mesh}"/>`:''}${ring&&g[ring]?`<circle class="ring" cx="${(g[ring].b[0]+g[ring].b[2])/2}" cy="${(g[ring].b[1]+g[ring].b[3])/2}" r="${Math.max(24,(g[ring].b[2]-g[ring].b[0])*.75)}"/>`:''}<g class="tx"></g></svg>`;
- return mini?`<span style="display:block;background:var(--sea)">${s}</span>`:`<div class="map">${s}<div class="zm"><button data-a="zm" data-v="1.6" aria-label="Alejar">−</button><button data-a="zm" data-v=".625" aria-label="Acercar">+</button></div>${tactil?`<button class="gi" data-a="gira" aria-label="${D.gi===0?'Girar el mapa a horizontal':'Dejar el mapa en vertical'}"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC.gira}</svg></button>`:''}</div>`}
+ return mini?`<span style="display:block;background:var(--sea)">${s}</span>`:`<div class="map">${s}<div class="zm"><button data-a="zm" data-v="1.6" aria-label="Alejar">−</button><button data-a="zm" data-v=".625" aria-label="Acercar">+</button></div>${puede?`<button class="gi" data-a="gira" aria-label="Girar la pantalla"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC.gira}</svg></button>`:''}</div>`}
 // RÓTULOS: x, y y tamaño máximo (f) con el que cada nombre cabe entero dentro de su pieza; FUERA: sitio en el mar para las de costa que no caben
 const LAB=@@LAB@@;
 const FUERA={p:{'48':[427,49,0],'20':[479,52,1],'39':[362,47,0],'36':[113,154,-1],'12':[587,289,1],'43':[649,229,1],'08':[699,202,1],'03':[568,419,1],'07':[737,276,0],'38':[692,500,0],'35':[752,486,0]},
@@ -189,34 +189,38 @@ function vista(){const s=$('#mapa');if(!s)return;if(Z.m!==s.dataset.m)Z=inicio(s
   else if(l&&(cabe>=min||!fu)&&(fz||cabe>=min*(m==='c'?.65:.75))){px=Math.max(min,Math.min(max,cabe));({x,y}=l);ls=l.L}
   else if(fu){px=min+1;[x,y,al]=fu;out=1;if(i==='10'&&m==='c')ls=['Comunitat','Valenciana']}
   let ok=px;if(ok){const z=px*u,w=Math.max(...ls.map(t=>t.length))*z*.54,x0=al>0?x:al<0?x-w:x-w/2,hh=z*.5*ls.length,b=[x0,y-hh,x0+w,y+hh];
-   ok=fz||(b[0]>=Z.x&&b[2]<=Z.x+Z.w&&b[1]>=Z.y&&b[3]<=Z.y+Z.w*R&&!(b[2]>Z.x+Z.w-110*u&&b[1]<Z.y+58*u)&&!ps.some(p=>p[0]<b[2]&&p[2]>b[0]&&p[1]<b[3]&&p[3]>b[1]));
+   ok=fz||(b[0]>=Z.x&&b[2]<=Z.x+Z.w&&b[1]>=Z.y&&b[3]<=Z.y+Z.w*R&&!(b[2]>Z.x+Z.w-(ZV()?48:110)*u&&b[1]<Z.y+(ZV()?92:58)*u)&&!ps.some(p=>p[0]<b[2]&&p[2]>b[0]&&p[1]<b[3]&&p[3]>b[1]));
    if(ok){ps.push(b);n++;ls.forEach((t,j)=>h+=`<text class="lb ${out?'out':''}" data-l="${i}" x="${x}" y="${y+(j-(ls.length-1)/2)*z*1.1}" style="font-size:${z}px;text-anchor:${al>0?'start':al<0?'end':'middle'}">${t}</text>`)}}
   if(!ok)h+=`<circle class="pu" cx="${l?l.x:o.c[0]}" cy="${l?l.y:o.c[1]}" r="${2.2*u}"/>`}
  const nv=$('#nv');if(nv){const k=ver.length-n,uno=k===1;nv.textContent=!D.nom||k<1?'':`${uno?'Falta 1 nombre: no cabe':`Faltan ${k} nombres: no caben`} sin pisar a otra ${M[m].uno}. ${uno?'Es la':'Son las'} del puntito. ${m==='p'?'Elige una zona, amplía':'Amplía'} con + o toca la pieza.`}
- for(const[t,x,y]of MAR){const tw=t.length*f*.55;if(ps.some(p=>p[0]<x+tw/2&&p[2]>x-tw/2&&p[1]<y+f*.6&&p[3]>y-f*.6)||x-tw/2<Z.x||x+tw/2>Z.x+Z.w-(y<Z.y+60*u?110*u:0)||y<Z.y+f||y>Z.y+Z.w*R-f*.5||tactil&&y>Z.y+Z.w*R-62*u&&x-tw/2<Z.x+60*u)continue;h+=`<text class="sl" x="${x}" y="${y}" style="font-size:${f*.95}px">${t}</text>`}
+ for(const[t,x,y]of MAR){const tw=t.length*f*.55;if(ps.some(p=>p[0]<x+tw/2&&p[2]>x-tw/2&&p[1]<y+f*.6&&p[3]>y-f*.6)||x-tw/2<Z.x||x+tw/2>Z.x+Z.w-(y<Z.y+(ZV()?94:60)*u?(ZV()?48:110)*u:0)||y<Z.y+f||y>Z.y+Z.w*R-f*.5||tactil&&y>Z.y+Z.w*R-62*u&&x-tw/2<Z.x+60*u)continue;h+=`<text class="sl" x="${x}" y="${y}" style="font-size:${f*.95}px">${t}</text>`}
  s.querySelector('.tx').innerHTML=h;s.querySelectorAll('circle.r').forEach(c=>c.setAttribute('r',Math.max(6,8*u)))}
 function zoom(k,px=.5,py=.5){const R=R_(Z.m),x=Z.x+Z.w*px,y=Z.y+Z.w*R*py;const w=Math.max(90,Math.min(BASE[Z.m].w,Z.w*k));Z=lim({m:Z.m,x:x-w*px,y:y-w*R*py,w});vista()}
 const ro=new ResizeObserver(()=>vista());
 // Gestos: un dedo arrastra (si hay zoom), dos dedos amplían, un toque elige la pieza más cercana
-// GIRO: en móvil y tableta los mapas se ponen en horizontal. Primero se pide al sistema (Android); si no deja (iPhone), se gira la pantalla con CSS
-const tactil=matchMedia('(pointer:coarse)').matches,girado=()=>document.body.classList.contains('gir');
-let giro=null; // null: sin pedir, 'sis': lo gira el sistema, 'css': lo giramos nosotros
+// GIRO: en móvil y tableta se pide al sistema que ponga la pantalla en horizontal. Si no deja, todo se queda en vertical: nunca se dibuja de lado
+const tactil=matchMedia('(pointer:coarse)').matches,RA=document.documentElement,puede=tactil&&!!(window.screen&&screen.orientation&&screen.orientation.lock);
+let giro=null; // null: sin pedir, 'pide', 'sis': lo ha puesto el sistema, 'no': no ha podido o se ha salido
 const conMapa=()=>V.v==='exp'||V.v==='play'&&P.q.a!=='esc'||V.v==='fin'&&P.q.a!=='esc';
-function coloca(){const b=document.body,q=tactil&&conMapa(),si=q&&D.gi!==0;
- if(si&&giro===null){giro='pide';Promise.resolve().then(()=>screen.orientation.lock('landscape')).then(()=>{giro='sis'}).catch(()=>{giro='css'}).finally(()=>{if(!conMapa()||D.gi===0)suelta();medir()})}
- if(!si&&giro)suelta();medir()}
-function suelta(){if(giro==='sis')try{screen.orientation.unlock()}catch(e){}if(giro!=='pide')giro=null}
-function medir(){const b=document.body,q=tactil&&conMapa(),vert=innerHeight>innerWidth;b.classList.toggle('gir',q&&giro==='css'&&vert);const ap=q&&(girado()||!vert);b.classList.toggle('ap',ap);
- if(ap){const w=Math.max(innerWidth,innerHeight),h=Math.min(innerWidth,innerHeight),m=$('#mapa')?.dataset.m||'p',H=h-16;b.style.setProperty('--aw',w+'px');b.style.setProperty('--ah',h+'px');b.style.setProperty('--mw',Math.floor(Math.min(H/R_(m),w-250))+'px')}vista()}
+const tumba=()=>screen.orientation.lock('landscape');
+function coloca(){const si=puede&&conMapa()&&D.gi!==0;
+ if(si&&giro===null&&innerHeight>innerWidth){giro='pide';Promise.resolve().then(tumba).catch(()=>RA.requestFullscreen({navigationUI:'hide'}).then(tumba)).then(()=>{giro='sis'},()=>{giro='no';sal()}).then(()=>{if(!conMapa()||D.gi===0)suelta();medir()})}
+ if(!conMapa()||D.gi===0)suelta();medir()}
+function sal(){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function suelta(){if(giro==='pide')return;const g=giro;giro=null;if(g==='sis'){try{screen.orientation.unlock()}catch(e){}sal()}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&giro==='sis'){giro='no';try{screen.orientation.unlock()}catch(e){}}medir()});
+function medir(){const b=document.body,ap=tactil&&conMapa()&&innerWidth>innerHeight;b.classList.toggle('ap',ap);
+ if(ap){const m=$('#mapa')?.dataset.m||'p';b.style.setProperty('--ah',innerHeight+'px');b.style.setProperty('--mw',Math.floor(Math.min((innerHeight-16)/R_(m),RA.clientWidth-250))+'px')}vista()}
 let tam='';addEventListener('resize',()=>{const t=innerWidth+'x'+innerHeight;if(t!==tam){tam=t;if(conMapa())medir()}});
-const frac=(b,x,y)=>girado()?[(y-b.top)/b.height,(b.right-x)/b.width]:[(x-b.left)/b.width,(y-b.top)/b.height];
+const ZV=()=>innerWidth<=innerHeight&&innerWidth<600; // móvil en vertical: + y − en columna
+const frac=(b,x,y)=>[(x-b.left)/b.width,(y-b.top)/b.height];
 const pt=new Map();let mov=0,d0=0;
 function pieza(x,y){for(const r of[0,6,12,18])for(let k=0;k<(r?12:1);k++){const e=document.elementFromPoint(x+r*Math.cos(k*Math.PI/6),y+r*Math.sin(k*Math.PI/6))?.closest?.('#mapa [data-r]');if(e&&!e.classList.contains('off'))return e.dataset.r}}
 document.addEventListener('pointerdown',e=>{const s=e.target.closest?.('#mapa');if(!s)return;if(e.isPrimary){pt.clear();mov=0}pt.set(e.pointerId,[e.clientX,e.clientY]);d0=0});
 document.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId),s=$('#mapa');if(!a||!s)return;const b=s.getBoundingClientRect();
  if(pt.size===2){pt.set(e.pointerId,[e.clientX,e.clientY]);const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0)zoom(d0/d,...frac(b,(p[0]+q[0])/2,(p[1]+q[1])/2));d0=d;mov=99;return}
  const dx=e.clientX-a[0],dy=e.clientY-a[1];mov+=Math.hypot(dx,dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
- if(mov>8&&ampl()){const g=girado(),u=Z.w/(g?b.height:b.width);Z=lim({m:Z.m,x:Z.x-(g?dy:dx)*u,y:Z.y-(g?-dx:dy)*u,w:Z.w});vista()}});
+ if(mov>8&&ampl()){const u=Z.w/b.width;Z=lim({m:Z.m,x:Z.x-dx*u,y:Z.y-dy*u,w:Z.w});vista()}});
 document.addEventListener('pointerup',e=>pt.delete(e.pointerId));
 document.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 document.addEventListener('wheel',e=>{const s=e.target.closest?.('#mapa');if(!s||!(e.ctrlKey||ampl()))return;e.preventDefault();const b=s.getBoundingClientRect();zoom(e.deltaY>0?1.15:.87,...frac(b,e.clientX,e.clientY))},{passive:false});
@@ -389,7 +393,7 @@ fin(){const n=P.res.filter(Boolean).length,t=P.ks.length,m=P.t.m,r={},nt=10*n/t;
  `<div class="col">${P.rep?(fallos(m).length?`<button class="big" data-a="rep" data-v="${m}">Seguir repasando</button>`:''):P.ex?`<button class="big" data-a="${mal.length?'rep':'examen'}" data-v="${m}">${mal.length?'Repasar los fallos':'Repetir el examen'}</button>`:`<button class="big" data-a="jugar" data-v="${P.t.a}">Otra ronda</button>`}<button class="big alt" data-a="menu" data-v="${m}">Volver a las actividades</button></div>`}};
 function draw(q){document.documentElement.classList.toggle('clar',!!D.clar);$('#app').innerHTML=S[V.v]();ro.disconnect();coloca();if($('#mapa')){ro.observe($('#mapa'));vista()}if(!q){scrollTo(0,0);($('#t')||$('h1'))?.focus({preventScroll:true})}}
 function go(v){V=v;draw()}
-const A={gira(){D.gi=D.gi===0?1:0;save();if(D.gi===0)suelta();draw(1)},mat:()=>go({v:'mat'}),tabla(x){x=+x;D.ta=!x?[]:D.ta.includes(x)?D.ta.filter(t=>t!==x):[...D.ta,x].sort((a,b)=>a-b);save();draw(1);$(`[data-a=tabla][data-v="${x}"]`)?.focus({preventScroll:true})},
+const A={gira(){if(giro==='pide')return;if(giro==='sis')D.gi=0;else{D.gi=1;giro=null}save();draw(1)},mat:()=>go({v:'mat'}),tabla(x){x=+x;D.ta=!x?[]:D.ta.includes(x)?D.ta.filter(t=>t!==x):[...D.ta,x].sort((a,b)=>a-b);save();draw(1);$(`[data-a=tabla][data-v="${x}"]`)?.focus({preventScroll:true})},
  tver:x=>go({v:'tver',x:+x,o:V.v==='tver'&&V.o?[]:null}),tapa(){V.o=V.o?null:[];draw(1)},destapa(y){y=+y;V.o=V.o.includes(y)?V.o.filter(z=>z!==y):[...V.o,y];draw(1);$(`[data-a=destapa][data-v="${y}"]`)?.focus({preventScroll:true})},practica(x){D.ta=[+x];save();tempieza('ele',orden('ele'))},
  tjugar:a=>tempieza(a,mix(orden(a).slice(0,10))),tcrono:()=>tempieza('',crono(),{crono:1}),texam:()=>tempieza('',mix(hechosT()).slice(0,20).map((h,i)=>`t.${i%4===3?'fal':'esc'}.${h}`),{ex:1}),
  trep(){const f=fallos('t');f.length?tempieza('',mix(f).slice(0,10),{rp:1}):go({v:'mat'})},tresp,tsig:tsigue,tecla,tsalir(){clearInterval(reloj);tanota(true);go({v:'mat'})},sinclave(){D.sin=1;save();go({v:'home'})},asig:i=>go({v:'asig',i:+i}),soc:()=>go({v:'soc'}),cuenta:()=>go({v:'cuenta'}),nota:k=>go({v:'nota',k}),edita:i=>go({v:'nota',i}),visto(i){D.vi[i]=D.no.find(n=>n.i===i).t;save();draw(1)},
