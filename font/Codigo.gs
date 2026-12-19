@@ -7,9 +7,54 @@
 var CAB = {
   'Registro': ['Fecha', 'Dispositivo', 'Tema', 'Actividad', 'Zona', 'Aciertos', 'Preguntas', 'Nota', 'Fallos', 'Id', 'Asignatura', 'Usuario', 'Código usuario'],
   'Progreso': ['Tema', 'Actividad', 'Pieza', 'Ahora', 'Veces fallada', 'Última vez', 'Código', 'Marca', 'Usuario', 'Código usuario'],
+  'Juegos': ['Fecha', 'De', 'Para', 'Tema', 'Palabras', 'Estado', 'Puntos', 'Id', 'Datos', 'Marca'],
+  'Palabras': ['Tema', 'Palabra', 'Significado (sale como pista)', 'Aviso'],
   'Usuarios': ['Nombre', 'Código', 'Clave'],
   'Agenda': ['Tipo', 'Texto', 'Fecha', 'Hecho', 'Id', 'Huella', 'Marca']
 };
+
+// Primeras palabras del juego. Solo se usan al crear la pestaña «Palabras»: después se cambian allí o desde la app
+var INICIO = [
+  ["Naturaleza", "ALBA", "Primera luz del día, antes de salir el sol."],
+  ["Naturaleza", "OCASO", "Momento en que se pone el sol."],
+  ["Naturaleza", "BRISA", "Viento suave, sobre todo el que viene del mar."],
+  ["Naturaleza", "ARROYO", "Río pequeño, con poca agua."],
+  ["Naturaleza", "CAUCE", "Lugar por donde corre el agua de un río."],
+  ["Naturaleza", "CUMBRE", "Parte más alta de una montaña."],
+  ["Naturaleza", "LADERA", "Cada lado inclinado de una montaña."],
+  ["Naturaleza", "GRUTA", "Cueva entre rocas."],
+  ["Naturaleza", "SAVIA", "Líquido que circula por dentro de las plantas y las alimenta."],
+  ["Naturaleza", "GUARIDA", "Lugar donde se refugian los animales salvajes."],
+  ["Naturaleza", "ESCARCHA", "Capa fina de hielo que se forma de noche sobre las plantas y el suelo."],
+  ["Naturaleza", "VENDAVAL", "Viento muy fuerte."],
+  ["Naturaleza", "DUNA", "Colina de arena que forma el viento."],
+  ["Cómo es una persona", "AUDAZ", "Que se atreve a hacer cosas difíciles o peligrosas."],
+  ["Cómo es una persona", "HUMILDE", "Que no presume de lo que sabe ni de lo que tiene."],
+  ["Cómo es una persona", "TENAZ", "Que no se rinde hasta conseguir lo que quiere."],
+  ["Cómo es una persona", "ASTUTO", "Hábil para conseguir algo o para que no lo engañen."],
+  ["Cómo es una persona", "HURAÑO", "Que evita estar con otras personas."],
+  ["Cómo es una persona", "TACAÑO", "Que no quiere gastar ni compartir lo que tiene."],
+  ["Cómo es una persona", "CAUTO", "Que actúa con cuidado para evitar peligros."],
+  ["Cómo es una persona", "SINCERO", "Que dice lo que piensa de verdad, sin mentir."],
+  ["Cómo es una persona", "INGENUO", "Que se lo cree todo porque no piensa que quieran engañarlo."],
+  ["Cómo es una persona", "TERCO", "Que no cambia de idea aunque le den buenas razones."],
+  ["Cómo es una persona", "AFABLE", "Amable y agradable con los demás."],
+  ["Cómo es una persona", "ALTIVO", "Que se cree mejor que los demás."],
+  ["Palabras curiosas", "ENIGMA", "Cosa misteriosa y difícil de entender o de adivinar."],
+  ["Palabras curiosas", "HAZAÑA", "Acción importante y muy valiente."],
+  ["Palabras curiosas", "ATAJO", "Camino más corto para llegar a un sitio."],
+  ["Palabras curiosas", "BULLICIO", "Ruido que hace mucha gente junta."],
+  ["Palabras curiosas", "DESVÁN", "Parte más alta de una casa, bajo el tejado, donde se guardan cosas."],
+  ["Palabras curiosas", "PENUMBRA", "Sombra débil, entre la luz y la oscuridad."],
+  ["Palabras curiosas", "SOSIEGO", "Tranquilidad y calma."],
+  ["Palabras curiosas", "VESTIGIO", "Resto o señal que queda de algo del pasado."],
+  ["Palabras curiosas", "ALIADO", "Persona o país que se une a otro para ayudarse."],
+  ["Palabras curiosas", "TRAVESÍA", "Viaje largo, sobre todo por mar."],
+  ["Palabras curiosas", "ANTIFAZ", "Máscara que tapa la cara alrededor de los ojos."],
+  ["Palabras curiosas", "AMULETO", "Objeto que alguien lleva porque cree que le da suerte."],
+  ["Palabras curiosas", "PÓCIMA", "Bebida preparada con hierbas o, en los cuentos, con magia."],
+  ["Palabras curiosas", "ÁNFORA", "Vasija alta de dos asas que usaban los griegos y los romanos."]
+];
 
 // Una palabra con mayúscula inicial: Examen, Deberes, Trabajo, Excursión, Fiesta, Otro, Aviso…
 var TIPO = /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,14}$/;
@@ -22,13 +67,15 @@ function hoja(h, n) {
   s.getRange(1, 1, 1, CAB[n].length).setValues([CAB[n]]).setFontWeight('bold').setBackground('#6A47F0').setFontColor('#FFFFFF');
   s.setFrozenRows(1);
   if (n === 'Usuarios') { s.getRange('A2:A').setNumberFormat('@'); s.getRange(2, 1, 2, 3).setValues([['Alumna', 'a', 'Ajustes, celda B1'], ['Adulto', 'b', 'Ajustes, celda B4']]); s.setColumnWidth(3, 180); }
+  if (n === 'Juegos') { s.getRange('A2:A').setNumberFormat('dd/mm/yyyy hh:mm'); s.setColumnWidth(5, 320); s.hideColumns(8, 3); }
+  if (n === 'Palabras') { s.getRange('A2:C').setNumberFormat('@'); s.getRange(2, 1, INICIO.length, 3).setValues(INICIO); s.setColumnWidth(1, 170); s.setColumnWidth(3, 460); s.setColumnWidth(4, 260); }
   if (n === 'Agenda') { s.getRange('B2:B').setNumberFormat('@'); s.getRange('C2:C').setNumberFormat('dd/mm/yyyy'); s.setColumnWidth(2, 320); s.hideColumns(5, 3); }
   return s;
 }
 
 function preparar() {
   var h = SpreadsheetApp.getActive();
-  hoja(h, 'Agenda'); hoja(h, 'Usuarios');
+  hoja(h, 'Agenda'); hoja(h, 'Usuarios'); hoja(h, 'Juegos'); hoja(h, 'Palabras');
   ['Registro', 'Progreso'].forEach(function (n) {
     var s = h.getSheetByName(n) || h.insertSheet(n);
     s.getRange(1, 1, 1, CAB[n].length).setValues([CAB[n]]).setFontWeight('bold').setBackground('#6A47F0').setFontColor('#FFFFFF');
@@ -124,7 +171,59 @@ function guardar(h, p, ad, u) {
     return { t: new Date(f[0]).getTime(), dis: f[1], m: f[2], a: f[3], z: f[4], b: Number(f[5]), n: Number(f[6]), fn: f[8] ? String(f[8]).split(', ') : [], id: String(f[9]) };
   }); };
   var otros = ad ? Object.keys(nom).filter(function (w) { return w !== u; }).map(function (w) { return { u: w, n: nom[w], his: rondas(w) }; }) : [];
-  return { ok: true, est: out, ex: ex, his: rondas(u), ad: ad, yo: { u: u, n: nom[u], ad: ad ? 1 : 0 }, otros: otros, not: agenda(h, p.not || [], ahora, ad) };
+  return { ok: true, est: out, ex: ex, his: rondas(u), ad: ad, yo: { u: u, n: nom[u], ad: ad ? 1 : 0 }, otros: otros, not: agenda(h, p.not || [], ahora, ad), jue: juegos(h, p.jue || [], ahora, u, nom), pal: palabras(h, ad ? p.pal || [] : []),
+    gente: Object.keys(nom).filter(function (w) { return w !== u; }).map(function (w) { return { u: w, n: nom[w] }; }) };
+}
+
+// Lista de palabras del juego: se escribe en la pestaña «Palabras» o desde la app con el usuario adulto. Temas de 4 palabras o más
+function palabras(h, cambios) {
+  var s = hoja(h, 'Palabras'), leer = function () { var n = s.getLastRow() - 1; return n > 0 ? s.getRange(2, 1, n, 4).getValues() : []; };
+  var lim = function (v, n) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n); };
+  cambios.slice(0, 100).forEach(function (c) {
+    var w = lim(c.w, 20).toUpperCase(), i = -1, l = leer();
+    l.forEach(function (f, j) { if (lim(f[1], 20).toUpperCase() === w) i = j; });
+    if (c.del) { if (i >= 0) s.getRange(i + 2, 1, 1, 4).clearContent(); return; }
+    if (!/^[A-ZÁÉÍÓÚÜÑ]{4,8}$/.test(w) || !lim(c.tm, 24)) return;
+    if (i < 0) { for (i = 0; i < l.length && lim(l[i][1], 20); i++); }
+    s.getRange(i + 2, 1, 1, 4).setValues([[txt(lim(c.tm, 24)), w, txt(lim(c.s, 160), 160), '']]);
+  });
+  var out = [], ya = {};
+  leer().forEach(function (f, j) {
+    var t = lim(f[0], 24), w = lim(f[1], 20).toUpperCase(), a = '';
+    if (!w) return;
+    if (!/^[A-ZÁÉÍÓÚÜÑ]{4,8}$/.test(w)) a = 'No sale: debe tener de 4 a 8 letras, sin espacios';
+    else if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{2,24}$/.test(t)) a = 'No sale: falta el tema, o lleva signos o números';
+    else if (ya[w]) a = 'Repetida'; else { ya[w] = 1; out.push([t, w, lim(f[2], 160)]); }
+    if (String(f[3] || '') !== a) s.getRange(j + 2, 4, 1, 1).setValues([[a]]);
+  });
+  return out.slice(0, 800);
+}
+
+// Hundir la palabra: quien esconde las palabras crea el reto y solo quien lo recibe puede jugarlo
+function juegos(h, cambios, ahora, u, nom) {
+  var s = hoja(h, 'Juegos'), n = s.getLastRow() - 1, l = [], pos = {};
+  (n > 0 ? s.getRange(2, 1, n, 10).getValues() : []).forEach(function (f, i) { var o = null; try { o = JSON.parse(f[8]); } catch (e) {} l.push(o); if (o) pos[o.i] = i; });
+  var ent = function (v, m) { v = Math.floor(Number(v)); return v >= 0 && v <= m ? v : 0; };
+  cambios.slice(0, 40).forEach(function (c) {
+    var i = String(c.i || ''), t = Math.min(Number(c.t) || 1, ahora), q = pos[i], o;
+    if (!/^j[a-z0-9]{3,30}$/.test(i)) return;
+    if (q === undefined) {
+      if (c.de !== u || c.a === u || !nom[c.a] || !/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{2,24}$/.test(c.tm)) return;
+      var w = (Array.isArray(c.w) ? c.w : []).slice(0, 6).filter(function (x) { return Array.isArray(x) && /^[A-ZÁÉÍÓÚÜÑ]{3,8}$/.test(x[0]); }).map(function (x) { return [x[0], ent(x[1], 7), ent(x[2], 7), x[3] ? 1 : 0, String(x[4] || '').slice(0, 160)]; });
+      if (!w.length) return;
+      o = { i: i, de: u, a: c.a, tm: c.tm, w: w, f: [], r: {}, fin: 0, c: t, t: t };
+      q = pos[i] = l.length; l.push(o);
+    } else {
+      o = l[q];
+      if (o.a !== u || o.fin || o.t >= t) return;
+      var v = {}; o.f = (Array.isArray(c.f) ? c.f : []).slice(0, 64).map(function (x) { return ent(x, 63); }).filter(function (x) { return v[x] ? false : (v[x] = 1); });
+      o.r = {};
+      o.w.forEach(function (_, k) { var e = c.r && c.r[k]; if (e) { o.r[k] = { l: (Array.isArray(e.l) ? e.l : []).slice(0, 8).map(function (x) { return ent(x, 7); }), n: ent(e.n, 9) }; if (e.ok === 0 || e.ok === 1) { o.r[k].ok = e.ok; o.r[k].p = ent(e.p, 10); } } });
+      o.fin = c.fin ? Math.min(Number(c.fin) || ahora, ahora) : 0; o.pt = ent(c.pt, 70); o.t = t;
+    }
+    s.getRange(q + 2, 1, 1, 10).setValues([[new Date(o.c), nom[o.de] || o.de, nom[o.a] || o.a, o.tm, o.w.map(function (x) { return x[0]; }).join(', '), o.fin ? 'Terminado' : o.f.length ? 'Jugando' : 'Por jugar', o.fin ? o.pt : '', o.i, JSON.stringify(o), o.t]]);
+  });
+  return l.filter(function (o) { return o && (o.de === u || o.a === u); }).slice(-60);
 }
 
 function agenda(h, cambios, ahora, ad) {
