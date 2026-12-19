@@ -42,7 +42,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .mk{fill:none;stroke:var(--seat);stroke-dasharray:4 4;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .off{opacity:.35}.r.sel{fill:#FFC93C;stroke:#fff;stroke-width:3}.clar .r.sel{stroke:var(--ln)}.r.yes{fill:#4ADE80;stroke:#fff;stroke-width:2.5}.r.nop{fill:#FF7A7A;stroke:#fff;stroke-width:2.5}
 .clar .r.yes,.clar .r.nop{stroke:var(--ln)}
-.lb{font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1A1030;paint-order:stroke;stroke:rgba(255,255,255,.55);stroke-width:3px;stroke-linejoin:round}
+.lb{font-weight:500;dominant-baseline:central;pointer-events:none;fill:#251B4A}.lb.out{fill:var(--tx)}.pu{fill:#251B4A;pointer-events:none}
 .sl{fill:var(--seat);text-anchor:middle;pointer-events:none;font-weight:500}
 .ring{fill:none;stroke:#FFC93C;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none;animation:p 1.3s infinite alternate}@keyframes p{to{opacity:.25}}
 form{display:flex;gap:10px}input{flex:1;min-height:54px;padding:8px 18px;border-radius:18px;border:2px solid var(--bd);background:var(--sf);font-size:18px;font-weight:600}form .big{width:auto}
@@ -127,15 +127,26 @@ function mapa(m,{cls=()=>'',fill=()=>'',tap=0,etq=[],aria=0,ring='',mini=0}={}){
   return m==='c'&&COM[i].cd?`<circle cx="${g[i].c[0]}" cy="${g[i].c[1]-(i==='19'?4:0)}" r="9" ${at}/>`:`<path d="${g[i].d}" ${at}/>`};
  const s=`<svg viewBox="0 0 ${G.w} ${G.h}" ${mini?'aria-hidden="true"':`id="mapa" class="${tap?'tap':''}" data-m="${m}" data-e="${etq.join()}" role="group" aria-label="Mapa de España"`}><path class="vec" d="${G.vec}"/><rect class="mk" x="${G.marco[0]}" y="${G.marco[1]}" width="${G.marco[2]-G.marco[0]}" height="${G.marco[3]-G.marco[1]}" rx="10" style="fill:var(--sea)"/>${or.map(one).join('')}${m==='p'?`<path class="mesh" d="${G.mesh}"/>`:''}${ring&&g[ring]?`<circle class="ring" cx="${(g[ring].b[0]+g[ring].b[2])/2}" cy="${(g[ring].b[1]+g[ring].b[3])/2}" r="${Math.max(24,(g[ring].b[2]-g[ring].b[0])*.75)}"/>`:''}<g class="tx"></g></svg>`;
  return mini?`<span style="display:block;background:var(--sea)">${s}</span>`:`<div class="map">${s}<div class="zm"><button data-a="zm" data-v="1.6" aria-label="Alejar">−</button><button data-a="zm" data-v=".625" aria-label="Acercar">+</button></div></div>`}
-const MAR=[['Portugal',130,330],['Francia',660,50],['Marruecos',345,634],['Mar Mediterráneo',690,470],['Mar Cantábrico',345,26],['Océano Atlántico',80,505]];
+// RÓTULOS: x, y y tamaño máximo (f) con el que cada nombre cabe entero dentro de su pieza; FUERA: sitio en el mar para las de costa que no caben
+const LAB=@@LAB@@;
+const FUERA={p:{'48':[427,49,0],'20':[479,52,1],'39':[362,47,0],'36':[113,154,-1],'12':[587,289,1],'43':[649,229,1],'08':[699,202,1],'03':[568,419,1],'07':[737,276,0],'38':[84,552,0],'35':[150,590,0]},
+ c:{'06':[326,47,0],'16':[468,46,0],'10':[590,332,1],'04':[737,276,0],'05':[116,543,0]}};
+const MAR=[['Portugal',130,330],['Francia',660,50],['Marruecos',345,634],['Mar Mediterráneo',690,470],['Mar Cantábrico',300,22],['Océano Atlántico',80,505]];
 function vista(){const s=$('#mapa');if(!s)return;s.setAttribute('viewBox',[Z.x,Z.y,Z.w,Z.w*R].map(n=>n.toFixed(1)).join(' '));s.style.touchAction=Z.w<G.w-1?'none':'pan-y';
  const W=s.clientWidth||360,u=Z.w/W,f=(W<500?11.5:13)*u,m=s.dataset.m,ps=[];let h='';
- const ver=s.dataset.e?s.dataset.e.split(','):[];
- for(const i of ver){const o=M[m].geo[i],L=it(m,i).l||[it(m,i).e],tw=Math.max(...L.map(t=>t.length))*f*.54,cd=m==='c'&&COM[i].cd,c=[o.c[0]+(it(m,i).dx||0),o.c[1]+(cd?(i==='19'?-22:-19)*Math.max(.8,u*.6):0)];
-  const b=[Math.max(c[0]-tw/2,Z.x+2*u),c[1]-f*.6*L.length,0,c[1]+f*.6*L.length];b[0]=Math.min(b[0],Z.x+Z.w-tw-2*u);b[2]=b[0]+tw;
-  if(c[0]<Z.x||c[0]>Z.x+Z.w||c[1]<Z.y||c[1]>Z.y+Z.w*R||ps.some(p=>p[0]<b[2]&&p[2]>b[0]&&p[1]<b[3]&&p[3]>b[1]))continue;ps.push(b);
-  L.forEach((t,j)=>h+=`<text class="lb" x="${(b[0]+b[2])/2}" y="${c[1]+(j-(L.length-1)/2)*f*1.1}" style="font-size:${f}px;stroke-width:${3*u}px">${t}</text>`)}
- for(const[t,x,y]of MAR){const tw=t.length*f*.55;if(x-tw/2<Z.x||x+tw/2>Z.x+Z.w-(y>Z.y+Z.w*R-60*u?110*u:0)||y<Z.y+f||y>Z.y+Z.w*R-f*.5)continue;h+=`<text class="sl" x="${x}" y="${y}" style="font-size:${f*.95}px">${t}</text>`}
+ const ver=s.dataset.e?s.dataset.e.split(','):[],L=LAB[m==='c'?'com':'prov'],pocas=ver.length<=12&&V.v!=='exp',min=W<500?9:10,max=W<500?11:13.5;let n=0;
+ const ord=ver.filter(i=>i!==V.sel).sort((a,b)=>(L[b]?.f||0)-(L[a]?.f||0));if(V.v==='exp'&&V.sel&&ver.includes(V.sel))ord.unshift(V.sel);
+ for(const i of ord){const o=M[m].geo[i],cd=m==='c'&&COM[i].cd,l=L[i],fu=FUERA[m][i],e=it(m,i).e,fz=pocas||i===V.sel;let px,x,y,al=0,ls=[e],out=0;
+  const cabe=l?l.f/u:0;
+  if(cd){px=min+1;x=o.c[0];y=o.c[1]-(i==='19'?4:0)-Math.max(15,15*u);out=1}
+  else if(l&&(cabe>=min||!fu)&&(fz||cabe>=min*(m==='c'?.65:.75))){px=Math.max(min,Math.min(max,cabe));({x,y}=l);ls=l.L}
+  else if(fu){px=min+1;[x,y,al]=fu;out=1;if(i==='10'&&m==='c')ls=['Comunitat','Valenciana']}
+  let ok=px;if(ok){const z=px*u,w=Math.max(...ls.map(t=>t.length))*z*.54,x0=al>0?x:al<0?x-w:x-w/2,hh=z*.5*ls.length,b=[x0,y-hh,x0+w,y+hh];
+   ok=fz||(b[0]>=Z.x&&b[2]<=Z.x+Z.w&&b[1]>=Z.y&&b[3]<=Z.y+Z.w*R&&!(b[2]>Z.x+Z.w-110*u&&b[3]>Z.y+Z.w*R-58*u)&&!ps.some(p=>p[0]<b[2]&&p[2]>b[0]&&p[1]<b[3]&&p[3]>b[1]));
+   if(ok){ps.push(b);n++;ls.forEach((t,j)=>h+=`<text class="lb ${out?'out':''}" data-l="${i}" x="${x}" y="${y+(j-(ls.length-1)/2)*z*1.1}" style="font-size:${z}px;text-anchor:${al>0?'start':al<0?'end':'middle'}">${t}</text>`)}}
+  if(!ok)h+=`<circle class="pu" cx="${l?l.x:o.c[0]}" cy="${l?l.y:o.c[1]}" r="${2.2*u}"/>`}
+ const nv=$('#nv');if(nv){const k=ver.length-n,uno=k===1;nv.textContent=!D.nom||k<1?'':`${uno?'Falta 1 nombre: no cabe':`Faltan ${k} nombres: no caben`} sin pisar a otra ${M[m].uno}. ${uno?'Es la':'Son las'} del puntito. ${m==='p'?'Elige una zona, amplía':'Amplía'} con + o toca la pieza.`}
+ for(const[t,x,y]of MAR){const tw=t.length*f*.55;if(ps.some(p=>p[0]<x+tw/2&&p[2]>x-tw/2&&p[1]<y+f*.6&&p[3]>y-f*.6)||x-tw/2<Z.x||x+tw/2>Z.x+Z.w-(y>Z.y+Z.w*R-60*u?110*u:0)||y<Z.y+f||y>Z.y+Z.w*R-f*.5)continue;h+=`<text class="sl" x="${x}" y="${y}" style="font-size:${f*.95}px">${t}</text>`}
  s.querySelector('.tx').innerHTML=h;s.querySelectorAll('circle.r').forEach(c=>c.setAttribute('r',Math.max(6,8*u)))}
 function zoom(k,px=.5,py=.5){const x=Z.x+Z.w*px,y=Z.y+Z.w*R*py;const w=Math.max(90,Math.min(G.w,Z.w*k));Z=lim({x:x-w*px,y:y-w*R*py,w});vista()}
 const ro=new ResizeObserver(()=>vista());
@@ -188,10 +199,10 @@ menu(){const m=V.m,f=fallos(m).length;
 exp(){const m=V.m,z=zona(m),s=V.sel&&it(m,V.sel),d=i=>!z||z.includes(it(m,i).com);
  let h=bar(M[m].n,'menu',m)+(m==='p'?zonas():'')+mapa(m,{tap:1,aria:1,etq:D.nom?[...(V.sel?[V.sel]:[]),...M[m].ids.filter(i=>d(i)&&i!==V.sel)]:V.sel?[V.sel]:[],fill:i=>i===V.sel?'':color(m,i),cls:i=>(d(i)?'':'off ')+(i===V.sel?'sel':'')});
  h+=`<div class="card" aria-live="polite">`;
- if(!s)h+=`<p><b>Toca una ${M[m].uno}</b></p><p class="sec">Con + y − amplías el mapa; al ampliar aparecen más nombres.</p>`;
+ if(!s)h+=`<p><b>Toca una ${M[m].uno}</b></p><p class="sec">Con + y − amplías el mapa.</p>`;
  else{const ps=m==='c'?Object.keys(G.pc).filter(i=>G.pc[i]===V.sel&&PRO[i]).map(i=>PRO[i][0]).sort((a,b)=>a.localeCompare(b,'es')):[];
   h+=`<p style="font-size:21px;font-weight:700;line-height:1.2">${s.n}</p>${s.o?`<p class="sec">También: ${s.o.filter(x=>x!=='Valencia'&&x!=='País Valencià').join(', ')}</p>`:''}${s.cd?'<p>Ciudad autónoma, en la costa del norte de África.</p>':`<dl><dt>Capital</dt><dd>${s.k}</dd>${m==='p'?`<dt>Comunidad</dt><dd>${COM[s.com].n}</dd>`:`<dt>${ps.length>1?ps.length+' provincias':'1 provincia'}</dt><dd>${ps.join(', ')}</dd>`}</dl>${s.x?`<p class="sec" style="margin-top:6px">${s.x}</p>`:''}`}`}
- return h+`</div><div class="chips"><button class="pill" data-a="nom" aria-pressed="${!!D.nom}">Ver nombres</button></div>`},
+ return h+`</div><p class="sec" id="nv" style="margin-top:10px"></p><div class="chips"><button class="pill" data-a="nom" aria-pressed="${!!D.nom}">Ver nombres</button></div>`},
 play(){const q=P.q,{m,a,i}=q,I=it(m,i),fin=q.ok!=null,z=P.rep?null:zona(m);
  const Q={loc:`Toca en el mapa: <strong>${I.n}</strong>`,nom:`¿Qué ${M[m].uno==='comunidad'&&I.cd?'ciudad autónoma':M[m].uno} es?`,com:`¿De qué comunidad es <strong>${I.n}</strong>?`,cap:`¿Cuál es la capital ${art(I.n)}<strong>${I.n}</strong>?`,esc:`Escribe el nombre de esta ${I.cd?'ciudad':M[m].uno}`}[a];
  const cls=j=>(z&&!z.includes(it(m,j).com)?'off ':'')+(a==='loc'?(fin?(j===i?'yes':j===q.v?'nop':''):''):j===i?(fin?'yes':'sel'):'');
