@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Applica'T Primaria · Mapas</title>
+<meta name="claude:search" content="App para estudiar el mapa de España en primaria: comunidades autónomas y provincias. Se explora el mapa tocándolo y se practica localizando, nombrando, escribiendo y relacionando capitales, con examen, repaso de errores y mapa de progreso. Diseño oscuro con colores vivos y opción clara; parecida a un mapa mudo interactivo tipo Seterra.">
+<style>@font-face{font-family:Lexend;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:100 900}
+:root{color-scheme:dark;--bg:#1B1530;--sf:#2A2247;--s2:#352B5A;--bd:#5A4D91;--ed:#120D24;--tx:#F5F1FF;--sec:#CFC6EE;--pr:#6A47F0;--pe:#3A22B8;--ok:#4ADE80;--okb:#173D33;--no:#FF8F8F;--nob:#4A2036;--sea:#1D2C5E;--seat:#A9BBF0;--vec:#3C4478;--land:#9385D6;--ln:#1B1530}
+:root.clar{color-scheme:light;--bg:#FFF4DC;--sf:#FFF;--s2:#F6EBCB;--bd:#D9C68E;--ed:#E2D2A0;--tx:#1F1B3A;--sec:#5B5278;--pr:#5B3DF5;--ok:#0F7A4E;--okb:#DDF5E8;--no:#B3261E;--nob:#FFE3DD;--sea:#BFE3FA;--seat:#2B5A80;--vec:#DDE3D8;--land:#FFFBEF;--ln:#5B5278}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+#app{max-width:760px;margin:auto;padding:14px 16px 56px}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.1}h2{font-size:19px;line-height:1.2;margin:24px 0 12px}h1:focus{outline:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:3px}
+.sec{color:var(--sec);font-size:15px}.col{display:grid;gap:12px}.fl{display:flex;align-items:center;gap:12px}.gr{flex:1}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}.bar b{flex:1;font-size:18px}
+.pill{min-height:44px;padding:8px 16px;border:2px solid var(--bd);border-radius:99px;background:var(--sf);font-weight:600;font-size:15px}
+.pill[aria-pressed=true]{background:var(--pr);border-color:var(--pr);color:#fff}
+.hero{display:flex;flex-direction:column;width:100%;background:var(--pr);color:#fff;border-radius:26px;box-shadow:0 5px 0 var(--pe);overflow:hidden;padding:0}
+.hero svg{display:block;width:100%;height:auto;pointer-events:none}.hero>span{width:100%}.hero .fl{padding:12px 18px 16px}.hero b{display:block;font-size:21px;line-height:1.2}
+.row{width:100%;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:22px;background:var(--sf);border:2px solid color-mix(in srgb,var(--c,var(--bd)) 60%,transparent);box-shadow:0 4px 0 color-mix(in srgb,var(--c,var(--bd)) 45%,var(--ed))}
+.row b{display:block;font-size:17px;font-weight:600;line-height:1.25}.row:disabled{opacity:.75;cursor:default;box-shadow:none;border-style:dashed}
+.ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--c,var(--bd));color:#1A1030;display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nota{font-weight:700;font-size:16px;white-space:nowrap}
+.big{width:100%;min-height:54px;padding:10px 20px;border-radius:99px;background:var(--pr);color:#fff;font-weight:700;font-size:18px;text-align:center;box-shadow:0 4px 0 var(--pe)}
+.big:active,.row:active:not(:disabled),.op:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.alt{background:var(--sf);color:var(--tx);border:2px solid var(--bd);box-shadow:none}
+.pr{height:12px;border-radius:9px;background:var(--s2);flex:1;overflow:hidden}.pr i{display:block;height:100%;background:#FFC93C;border-radius:9px}
+.q{font-size:21px;font-weight:600;line-height:1.3;margin:0 0 12px}.q strong{color:#FFC93C}.clar .q strong{color:var(--pr)}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{width:100%;min-height:56px;padding:8px 14px;border-radius:18px;background:var(--sf);border:2px solid var(--bd);box-shadow:0 4px 0 var(--ed);font-size:16px;font-weight:600;line-height:1.25}
+.op:disabled{cursor:default}.good{background:var(--okb)!important;border:2px solid var(--ok)!important}.bad{background:var(--nob)!important;border:2px solid var(--no)!important}
+.fb{border-radius:20px;padding:12px 16px;margin:12px 0}.fb b{font-size:18px}
+.card{background:var(--sf);border:2px solid var(--bd);border-radius:22px;padding:14px 16px}
+.card dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}.card dt{color:var(--sec)}.card dd{margin:0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.map{position:relative;border-radius:24px;overflow:hidden;background:var(--sea);border:2px solid var(--bd);margin-bottom:12px}
+.map>svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.zm{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.zm button{width:44px;height:44px;border-radius:50%;background:var(--sf);border:2px solid var(--bd);font-size:22px;font-weight:700;text-align:center;line-height:1;padding:0}
+.vec{fill:var(--vec)}.r{fill:var(--land);stroke:var(--ln);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.tap .r{cursor:pointer}.r:focus{outline:0}.r:focus-visible{stroke:#fff;stroke-width:4}
+.mesh{fill:none;stroke:var(--ln);stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}
+.mk{fill:none;stroke:var(--seat);stroke-dasharray:4 4;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.off{opacity:.35}.r.sel{fill:#FFC93C;stroke:#fff;stroke-width:3}.clar .r.sel{stroke:var(--ln)}.r.yes{fill:#4ADE80;stroke:#fff;stroke-width:2.5}.r.nop{fill:#FF7A7A;stroke:#fff;stroke-width:2.5}
+.clar .r.yes,.clar .r.nop{stroke:var(--ln)}
+.lb{font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#1A1030;paint-order:stroke;stroke:rgba(255,255,255,.55);stroke-width:3px;stroke-linejoin:round}
+.sl{fill:var(--seat);text-anchor:middle;pointer-events:none;font-weight:500}
+.ring{fill:none;stroke:#FFC93C;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none;animation:p 1.3s infinite alternate}@keyframes p{to{opacity:.25}}
+form{display:flex;gap:10px}input{flex:1;min-height:54px;padding:8px 18px;border-radius:18px;border:2px solid var(--bd);background:var(--sf);font-size:18px;font-weight:600}form .big{width:auto}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+// CONTORNOS: generados desde es-atlas (MIT; datos del Instituto Geográfico Nacional) y Natural Earth.
+const G=@@GEO@@;
+</script>
+<script>{
+// CONTENIDO: nombres, capitales y ejercicios. n: nombre, e: etiqueta corta, o: otras formas válidas, k: capital, x: nota
+const COM={
+'01':{n:'Andalucía',k:'Sevilla'},'02':{n:'Aragón',k:'Zaragoza'},
+'03':{n:'Principado de Asturias',e:'Asturias',k:'Oviedo'},
+'04':{n:'Islas Baleares',e:'Baleares',o:['Illes Balears'],k:'Palma'},
+'05':{n:'Canarias',o:['Islas Canarias'],k:'Las Palmas y Santa Cruz',x:'La capital se comparte entre Las Palmas de Gran Canaria y Santa Cruz de Tenerife.'},
+'06':{n:'Cantabria',k:'Santander'},
+'07':{n:'Castilla y León',k:'Valladolid',x:'Su Estatuto no nombra capital: Valladolid es la sede del gobierno y de las Cortes.'},
+'08':{n:'Castilla-La Mancha',l:['Castilla-','La Mancha'],dx:-6,k:'Toledo'},'09':{n:'Cataluña',o:['Catalunya'],k:'Barcelona'},
+'10':{n:'Comunitat Valenciana',e:'C. Valenciana',l:['Comunitat','Valenciana'],dx:20,o:['Comunidad Valenciana','Valencia','País Valencià'],k:'València'},
+'11':{n:'Extremadura',k:'Mérida'},'12':{n:'Galicia',k:'Santiago de Compostela'},
+'13':{n:'Comunidad de Madrid',e:'Madrid',k:'Madrid'},'14':{n:'Región de Murcia',e:'Murcia',k:'Murcia'},
+'15':{n:'Comunidad Foral de Navarra',e:'Navarra',k:'Pamplona'},
+'16':{n:'País Vasco',o:['Euskadi'],k:'Vitoria-Gasteiz',x:'Vitoria-Gasteiz es la sede del gobierno y del parlamento vascos.'},
+'17':{n:'La Rioja',k:'Logroño'},'18':{n:'Ceuta',cd:1},'19':{n:'Melilla',cd:1}};
+const PRO={
+'01':['Álava','Vitoria-Gasteiz',['Araba']],'02':['Albacete'],'03':['Alicante','',['Alacant']],'04':['Almería'],'05':['Ávila'],'06':['Badajoz'],
+'07':['Islas Baleares','Palma',['Illes Balears']],'08':['Barcelona'],'09':['Burgos'],'10':['Cáceres'],'11':['Cádiz'],'12':['Castellón','Castellón de la Plana',['Castelló']],
+'13':['Ciudad Real'],'14':['Córdoba'],'15':['A Coruña','',['La Coruña']],'16':['Cuenca'],'17':['Girona','',['Gerona']],'18':['Granada'],'19':['Guadalajara'],
+'20':['Gipuzkoa','Donostia / San Sebastián',['Guipúzcoa']],'21':['Huelva'],'22':['Huesca'],'23':['Jaén'],'24':['León'],'25':['Lleida','',['Lérida']],
+'26':['La Rioja','Logroño'],'27':['Lugo'],'28':['Madrid'],'29':['Málaga'],'30':['Murcia'],'31':['Navarra','Pamplona'],'32':['Ourense','',['Orense']],
+'33':['Asturias','Oviedo'],'34':['Palencia'],'35':['Las Palmas','Las Palmas de Gran Canaria'],'36':['Pontevedra'],'37':['Salamanca'],
+'38':['Santa Cruz de Tenerife'],'39':['Cantabria','Santander'],'40':['Segovia'],'41':['Sevilla'],'42':['Soria'],'43':['Tarragona'],'44':['Teruel'],
+'45':['Toledo'],'46':['Valencia','València',['València']],'47':['Valladolid'],'48':['Bizkaia','Bilbao',['Vizcaya']],'49':['Zamora'],'50':['Zaragoza']};
+const DIST=['01','07','20','26','31','33','39','48']; // capital con nombre distinto al de la provincia
+const ZONAS=[['todas','Todas',null],['norte','Norte',['12','03','06','16','15','17']],['centro','Centro',['07','13','08']],['este','Este',['02','09','10','04','14']],['sur','Sur e islas Canarias',['11','01','05']]];
+const COL=['#FFC93C','#FF8A6B','#6BC5FF','#3DDC97','#F59BD9','#B79CFF'];
+const M={
+ c:{n:'Comunidades autónomas',s:'17 comunidades y 2 ciudades autónomas',uno:'comunidad',ids:Object.keys(COM),geo:G.com},
+ p:{n:'Provincias',s:'50 provincias',uno:'provincia',ids:Object.keys(PRO),geo:Object.fromEntries(Object.entries(G.prov).filter(([k])=>PRO[k]))}};
+const it=(m,i)=>m==='c'?{...COM[i],e:COM[i].e||COM[i].n,com:i}:{n:PRO[i][0],e:PRO[i][0]==='Santa Cruz de Tenerife'?'Tenerife':PRO[i][0],k:PRO[i][1]||PRO[i][0],o:PRO[i][2],com:G.pc[i]};
+const art=n=>/^(País|Principado)/.test(n)?'del ':/^(Comuni|Región)/.test(n)?'de la ':/^Islas/.test(n)?'de las ':'de ';
+const uni=c=>Object.values(G.pc).filter(x=>x===c).length===1;
+const ACT={
+ loc:{n:'Localiza',s:'Lee el nombre y toca el mapa',c:'#6BC5FF',i:'pin'},
+ nom:{n:'¿Cuál es?',s:'Mira el mapa y elige el nombre',c:'#3DDC97',i:'ask'},
+ com:{n:'¿De qué comunidad?',s:'Une cada provincia con su comunidad',c:'#F59BD9',i:'link',m:'p',f:(m,i)=>!uni(G.pc[i])},
+ cap:{n:'Capitales',s:'Elige la capital',c:'#FF8A6B',i:'star',f:(m,i)=>m==='c'?!COM[i].cd:DIST.includes(i)},
+ esc:{n:'Escribe el nombre',s:'Sin pistas: el más difícil',c:'#B79CFF',i:'pen'}};
+const IC={pin:'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9 9.500a3 2.500 0 0 1 6 0c0 2-2 2-3 3.500M12 17h.01"/>',link:'<path d="M9 15l6-6M10 6l1-1a4.500 4.500 0 0 1 7 7l-1 1M14 18l-1 1a4.500 4.500 0 0 1-7-7l1-1"/>',star:'<path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/>',pen:'<path d="M13 21h8M4 16 16.500 3.500a2.800 2.800 0 0 1 4 4L8 20l-5 1z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',eye:'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const ic=n=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg></span>`;
+const $=s=>document.querySelector(s),KEY='applicat-primaria-mapas';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const net=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/^ *((principado|comunidad foral|comunidad|region|provincia|islas|illes|la|las|a|el) +(de +)?)+/,'').replace(/ +/g,' ').trim();
+
+// Progreso: solo en este dispositivo. ok['c.loc.01']=1 acertada la última vez, 0 fallada
+let D={ok:{},z:'todas',clar:0,nom:1,ex:{}};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let V={v:'home'},P=null;
+const zona=m=>m==='c'?null:ZONAS.find(z=>z[0]===D.z)[2];
+const pool=(m,a,z=zona(m))=>M[m].ids.filter(i=>(!z||z.includes(it(m,i).com))&&(!a||!ACT[a].f||ACT[a].f(m,i)));
+const acts=m=>Object.keys(ACT).filter(a=>!ACT[a].m||ACT[a].m===m);
+const hechas=(m,a,z)=>pool(m,a,z).filter(i=>D.ok[`${m}.${a}.${i}`]===1).length;
+const fallos=m=>Object.keys(D.ok).filter(k=>D.ok[k]===0&&k[0]===m);
+// Una pieza se pinta en el mapa de progreso cuando se ha localizado y nombrado bien
+const sabida=(m,i)=>['loc','nom'].every(a=>D.ok[`${m}.${a}.${i}`]===1);
+const color=(m,i)=>COL[G.col[m==='c'?i:G.pc[i]]];
+
+// MAPA
+let Z={x:0,y:0,w:G.w};const R=G.h/G.w;
+function caja(ids,m){const b=ids.map(i=>M[m].geo[i].b);let x0=Math.min(...b.map(q=>q[0])),y0=Math.min(...b.map(q=>q[1])),x1=Math.max(...b.map(q=>q[2])),y1=Math.max(...b.map(q=>q[3]));
+ const w=Math.min(G.w,Math.max(x1-x0,(y1-y0)/R)*1.1);return lim({x:(x0+x1-w)/2,y:(y0+y1-w*R)/2,w})}
+function lim(z){z.w=Math.max(90,Math.min(G.w,z.w));z.x=Math.max(0,Math.min(G.w-z.w,z.x));z.y=Math.max(0,Math.min(G.h-z.w*R,z.y));return z}
+const inicio=m=>zona(m)&&V.v!=='home'?caja(pool(m),m):{x:0,y:0,w:G.w};
+// cls(id): clase de la pieza; fill(id): color; tap: se puede tocar; etq: ids con nombre
+function mapa(m,{cls=()=>'',fill=()=>'',tap=0,etq=[],aria=0,ring='',mini=0}={}){
+ const g=M[m].geo,ks=Object.keys(g),ult=ks.filter(i=>/sel|yes|nop/.test(cls(i))),or=[...ks.filter(i=>!ult.includes(i)),...ult];
+ const one=i=>{const c=cls(i),f=fill(i),at=`class="r ${c}" ${f?`style="fill:${f}"`:''} data-r="${i}" ${aria?`tabindex="0" role="button" aria-label="${it(m,i).n}"`:''}`;
+  return m==='c'&&COM[i].cd?`<circle cx="${g[i].c[0]}" cy="${g[i].c[1]-(i==='19'?4:0)}" r="9" ${at}/>`:`<path d="${g[i].d}" ${at}/>`};
+ const s=`<svg viewBox="0 0 ${G.w} ${G.h}" ${mini?'aria-hidden="true"':`id="mapa" class="${tap?'tap':''}" data-m="${m}" data-e="${etq.join()}" role="group" aria-label="Mapa de España"`}><path class="vec" d="${G.vec}"/><rect class="mk" x="${G.marco[0]}" y="${G.marco[1]}" width="${G.marco[2]-G.marco[0]}" height="${G.marco[3]-G.marco[1]}" rx="10" style="fill:var(--sea)"/>${or.map(one).join('')}${m==='p'?`<path class="mesh" d="${G.mesh}"/>`:''}${ring&&g[ring]?`<circle class="ring" cx="${(g[ring].b[0]+g[ring].b[2])/2}" cy="${(g[ring].b[1]+g[ring].b[3])/2}" r="${Math.max(24,(g[ring].b[2]-g[ring].b[0])*.75)}"/>`:''}<g class="tx"></g></svg>`;
+ return mini?`<span style="display:block;background:var(--sea)">${s}</span>`:`<div class="map">${s}<div class="zm"><button data-a="zm" data-v="1.6" aria-label="Alejar">−</button><button data-a="zm" data-v=".625" aria-label="Acercar">+</button></div></div>`}
+const MAR=[['Portugal',130,330],['Francia',660,50],['Marruecos',345,634],['Mar Mediterráneo',690,470],['Mar Cantábrico',345,26],['Océano Atlántico',80,505]];
+function vista(){const s=$('#mapa');if(!s)return;s.setAttribute('viewBox',[Z.x,Z.y,Z.w,Z.w*R].map(n=>n.toFixed(1)).join(' '));s.style.touchAction=Z.w<G.w-1?'none':'pan-y';
+ const W=s.clientWidth||360,u=Z.w/W,f=(W<500?11.5:13)*u,m=s.dataset.m,ps=[];let h='';
+ const ver=s.dataset.e?s.dataset.e.split(','):[];
+ for(const i of ver){const o=M[m].geo[i],L=it(m,i).l||[it(m,i).e],tw=Math.max(...L.map(t=>t.length))*f*.54,cd=m==='c'&&COM[i].cd,c=[o.c[0]+(it(m,i).dx||0),o.c[1]+(cd?(i==='19'?-22:-19)*Math.max(.8,u*.6):0)];
+  const b=[Math.max(c[0]-tw/2,Z.x+2*u),c[1]-f*.6*L.length,0,c[1]+f*.6*L.length];b[0]=Math.min(b[0],Z.x+Z.w-tw-2*u);b[2]=b[0]+tw;
+  if(c[0]<Z.x||c[0]>Z.x+Z.w||c[1]<Z.y||c[1]>Z.y+Z.w*R||ps.some(p=>p[0]<b[2]&&p[2]>b[0]&&p[1]<b[3]&&p[3]>b[1]))continue;ps.push(b);
+  L.forEach((t,j)=>h+=`<text class="lb" x="${(b[0]+b[2])/2}" y="${c[1]+(j-(L.length-1)/2)*f*1.1}" style="font-size:${f}px;stroke-width:${3*u}px">${t}</text>`)}
+ for(const[t,x,y]of MAR){const tw=t.length*f*.55;if(x-tw/2<Z.x||x+tw/2>Z.x+Z.w-(y>Z.y+Z.w*R-60*u?110*u:0)||y<Z.y+f||y>Z.y+Z.w*R-f*.5)continue;h+=`<text class="sl" x="${x}" y="${y}" style="font-size:${f*.95}px">${t}</text>`}
+ s.querySelector('.tx').innerHTML=h;s.querySelectorAll('circle.r').forEach(c=>c.setAttribute('r',Math.max(6,8*u)))}
+function zoom(k,px=.5,py=.5){const x=Z.x+Z.w*px,y=Z.y+Z.w*R*py;const w=Math.max(90,Math.min(G.w,Z.w*k));Z=lim({x:x-w*px,y:y-w*R*py,w});vista()}
+const ro=new ResizeObserver(()=>vista());
+// Gestos: un dedo arrastra (si hay zoom), dos dedos amplían, un toque elige la pieza más cercana
+const pt=new Map();let mov=0,d0=0;
+function pieza(x,y){for(const r of[0,6,12,18])for(let k=0;k<(r?12:1);k++){const e=document.elementFromPoint(x+r*Math.cos(k*Math.PI/6),y+r*Math.sin(k*Math.PI/6))?.closest?.('#mapa [data-r]');if(e&&!e.classList.contains('off'))return e.dataset.r}}
+document.addEventListener('pointerdown',e=>{const s=e.target.closest?.('#mapa');if(!s)return;if(e.isPrimary){pt.clear();mov=0}pt.set(e.pointerId,[e.clientX,e.clientY]);d0=0});
+document.addEventListener('pointermove',e=>{const a=pt.get(e.pointerId),s=$('#mapa');if(!a||!s)return;const b=s.getBoundingClientRect();
+ if(pt.size===2){pt.set(e.pointerId,[e.clientX,e.clientY]);const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0)zoom(d0/d,((p[0]+q[0])/2-b.left)/b.width,((p[1]+q[1])/2-b.top)/b.height);d0=d;mov=99;return}
+ const dx=e.clientX-a[0],dy=e.clientY-a[1];mov+=Math.hypot(dx,dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
+ if(mov>8&&Z.w<G.w){const u=Z.w/b.width;Z=lim({x:Z.x-dx*u,y:Z.y-dy*u,w:Z.w});vista()}});
+document.addEventListener('pointerup',e=>pt.delete(e.pointerId));
+document.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
+document.addEventListener('wheel',e=>{const s=e.target.closest?.('#mapa');if(!s||!(e.ctrlKey||Z.w<G.w-1))return;e.preventDefault();const b=s.getBoundingClientRect();zoom(e.deltaY>0?1.15:.87,(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)},{passive:false});
+function toca(r){if(V.v==='exp'){V.sel=r;draw(1)}else if(V.v==='play'&&P.q.a==='loc'&&P.q.ok==null)resp(r)}
+
+// PARTIDA
+function cerca(m,i,f,n){const c=M[m].geo[i].c;const o=[];for(const j of M[m].ids.filter(j=>j!==i).sort((a,b)=>Math.hypot(M[m].geo[a].c[0]-c[0],M[m].geo[a].c[1]-c[1])-Math.hypot(M[m].geo[b].c[0]-c[0],M[m].geo[b].c[1]-c[1]))){const t=f(j);if(t&&t!==f(i)&&!o.includes(t))o.push(t);if(o.length===n)break}return o}
+const FR={nom:m=>j=>it(m,j).n,cap:m=>j=>m==='c'&&COM[j].cd?'':it(m,j).k,com:()=>j=>COM[G.pc[j]].n};
+function prep(k){const[m,a,i]=k.split('.');const q={m,a,i,ok:null};if(FR[a]){const f=FR[a](m);q.r=f(i);q.o=mix([q.r,...mix(cerca(m,i,f,5)).slice(0,3)])}return q}
+function ronda(ks,t){P={t,ks,n:0,res:[]};P.q=prep(ks[0]);Z=inicioQ();go({v:'play'})}
+const inicioQ=()=>P.rep?{x:0,y:0,w:G.w}:inicio(P.q.m);
+function jugar(m,a){const ks=mix(pool(m,a)).sort((x,y)=>(D.ok[`${m}.${a}.${x}`]||0)-(D.ok[`${m}.${a}.${y}`]||0)).slice(0,10);ronda(mix(ks).map(i=>`${m}.${a}.${i}`),{m,a})}
+const lev1=(a,b)=>{if(Math.abs(a.length-b.length)>1||a.length<5)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
+const formas=(m,i)=>[it(m,i).n,it(m,i).e,...(it(m,i).o||[])].map(net);
+function resp(v){const q=P.q;q.v=v;if(P.ex){const ok=q.a==='loc'?v===q.i:exacta(q.m,q.i,v);P.res.push(ok);if(!ok)P.det.push([q.a,q.i,v]);D.ok[`${q.m}.${q.a}.${q.i}`]=ok?1:0;if(P.res.length===P.ks.length){const n=10*P.res.filter(Boolean).length/P.ks.length,b=D.ex[P.ex];D.ex[P.ex]={u:n,m:Math.max(n,b?b.m:0),k:(b?b.k:0)+1}}save();return seguir()}
+ if(q.a==='loc')q.ok=v===q.i;else if(q.a==='esc'){const t=net(v),mia=formas(q.m,q.i);q.ok=mia.includes(t);if(!q.ok&&!M[q.m].ids.some(j=>formas(q.m,j).includes(t)))q.ok=q.casi=mia.some(f=>lev1(t,f))}else q.ok=v===q.r;
+ P.res.push(q.ok);D.ok[`${q.m}.${q.a}.${q.i}`]=q.ok?1:0;save();draw(1);$('#seg')?.focus({preventScroll:true});$('#seg')?.scrollIntoView({block:'nearest'})}
+function seguir(){P.n++;if(P.n<P.ks.length){P.q=prep(P.ks[P.n]);Z=inicioQ();go({v:'play'})}else{Z=inicioQ();go({v:'fin'})}}
+// EXAMEN: todas las piezas de la zona, sin pistas ni corrección hasta el final; al escribir, las tildes cuentan
+const zid=m=>m==='c'?'c':'p.'+D.z;
+function examen(m){const ks=mix(pool(m)).map((i,j)=>`${m}.${j%2?'esc':'loc'}.${i}`);P={t:{m},ex:zid(m),ks:mix(ks),n:0,res:[],det:[]};P.q=prep(P.ks[0]);Z=inicioQ();go({v:'play'})}
+const lit=t=>t.toLowerCase().normalize('NFC').replace(/[-\s]+/g,' ').trim();
+const exacta=(m,i,v)=>[it(m,i).n,it(m,i).e,...(it(m,i).o||[])].filter(f=>!['Tenerife','Valencia','País Valencià','C. Valenciana'].includes(f)||f===it(m,i).n).some(f=>lit(f)===lit(v));
+const n10=x=>(Math.round(x*10)/10).toString().replace('.',',');
+function repaso(m){const ks=mix(fallos(m)).slice(0,10);if(!ks.length)return go({v:'menu',m});P={rep:1};const z=D.z;P={t:{m,rep:1},ks,n:0,res:[],rep:1};P.q=prep(ks[0]);Z=inicioQ();go({v:'play'})}
+
+const bar=(t,a='home',v='')=>`<div class="bar"><button class="pill" data-a="${a}" data-v="${v}">Atrás</button><b>${t}</b></div>`;
+const zonas=()=>`<div class="chips" role="group" aria-label="Zona">${ZONAS.map(z=>`<button class="pill" data-a="zona" data-v="${z[0]}" aria-pressed="${D.z===z[0]}">${z[1]}</button>`).join('')}</div>`;
+const S={
+home(){return `<div class="bar"><b>Applica’T · Primaria</b><button class="pill" data-a="tema">${D.clar?'Oscuro':'Claro'}</button></div>
+ <h1 tabindex="-1">El mapa de España</h1><p class="sec" style="margin:6px 0 16px">Acierta en «Localiza» y en «¿Cuál es?» y cada pieza cogerá su color.</p>
+ <div class="col two">${['c','p'].map(m=>{const t=M[m].ids.filter(i=>sabida(m,i)).length;return `<button class="hero" data-a="menu" data-v="${m}">${mapa(m,{mini:1,fill:i=>sabida(m,i)?color(m,i):''})}<span class="fl"><span class="gr"><b>${M[m].n}</b>${M[m].s}</span><span class="nota">${t?`${t} de ${M[m].ids.length}`:'Empieza'}</span></span></button>`}).join('')}</div>`},
+menu(){const m=V.m,f=fallos(m).length;
+ return bar(M[m].n)+`${m==='p'?'<p class="sec">Elige una zona para ir poco a poco.</p>'+zonas():''}
+ <div class="col"><button class="row" style="--c:#FFC93C" data-a="exp" data-v="${m}">${ic('eye')}<span class="gr"><b>Explora el mapa</b><span class="sec">Toca cada ${M[m].uno} para conocerla</span></span></button></div>
+ <h2>Practica</h2><div class="col">${acts(m).map(a=>{const A=ACT[a],n=pool(m,a).length,h=hechas(m,a);return `<button class="row" style="--c:${A.c}" data-a="jugar" data-v="${a}" ${n?'':'disabled'}>${ic(A.i)}<span class="gr"><b>${A.n}</b><span class="sec">${!n?'En esta zona, cada capital se llama como su provincia':m==='p'&&a==='cap'?'Las que no se llaman como su provincia':A.s}</span></span>${n?`<span class="nota">${h} de ${n}</span>`:''}</button>`}).join('')}</div>
+ <h2>Ponte a prueba</h2><button class="row" style="--c:#FFC93C" data-a="examen" data-v="${m}">${ic('star')}<span class="gr"><b>Examen</b><span class="sec">${pool(m).length} preguntas, sin pistas. Las tildes cuentan</span></span><span class="nota">${D.ex[zid(m)]?'Mejor: '+n10(D.ex[zid(m)].m):'Empieza'}</span></button>
+ <h2>Repasa</h2><button class="row" style="--c:#FF8F8F" data-a="rep" data-v="${m}" ${f?'':'disabled'}>${ic('redo')}<span class="gr"><b>Test de errores</b><span class="sec">${f?`${f} ${f===1?'pregunta pendiente':'preguntas pendientes'}`:'Aquí saldrá lo que falles'}</span></span></button>`},
+exp(){const m=V.m,z=zona(m),s=V.sel&&it(m,V.sel),d=i=>!z||z.includes(it(m,i).com);
+ let h=bar(M[m].n,'menu',m)+(m==='p'?zonas():'')+mapa(m,{tap:1,aria:1,etq:D.nom?[...(V.sel?[V.sel]:[]),...M[m].ids.filter(i=>d(i)&&i!==V.sel)]:V.sel?[V.sel]:[],fill:i=>i===V.sel?'':color(m,i),cls:i=>(d(i)?'':'off ')+(i===V.sel?'sel':'')});
+ h+=`<div class="card" aria-live="polite">`;
+ if(!s)h+=`<p><b>Toca una ${M[m].uno}</b></p><p class="sec">Con + y − amplías el mapa; al ampliar aparecen más nombres.</p>`;
+ else{const ps=m==='c'?Object.keys(G.pc).filter(i=>G.pc[i]===V.sel&&PRO[i]).map(i=>PRO[i][0]).sort((a,b)=>a.localeCompare(b,'es')):[];
+  h+=`<p style="font-size:21px;font-weight:700;line-height:1.2">${s.n}</p>${s.o?`<p class="sec">También: ${s.o.filter(x=>x!=='Valencia'&&x!=='País Valencià').join(', ')}</p>`:''}${s.cd?'<p>Ciudad autónoma, en la costa del norte de África.</p>':`<dl><dt>Capital</dt><dd>${s.k}</dd>${m==='p'?`<dt>Comunidad</dt><dd>${COM[s.com].n}</dd>`:`<dt>${ps.length>1?ps.length+' provincias':'1 provincia'}</dt><dd>${ps.join(', ')}</dd>`}</dl>${s.x?`<p class="sec" style="margin-top:6px">${s.x}</p>`:''}`}`}
+ return h+`</div><div class="chips"><button class="pill" data-a="nom" aria-pressed="${!!D.nom}">Ver nombres</button></div>`},
+play(){const q=P.q,{m,a,i}=q,I=it(m,i),fin=q.ok!=null,z=P.rep?null:zona(m);
+ const Q={loc:`Toca en el mapa: <strong>${I.n}</strong>`,nom:`¿Qué ${M[m].uno==='comunidad'&&I.cd?'ciudad autónoma':M[m].uno} es?`,com:`¿De qué comunidad es <strong>${I.n}</strong>?`,cap:`¿Cuál es la capital ${art(I.n)}<strong>${I.n}</strong>?`,esc:`Escribe el nombre de esta ${I.cd?'ciudad':M[m].uno}`}[a];
+ const cls=j=>(z&&!z.includes(it(m,j).com)?'off ':'')+(a==='loc'?(fin?(j===i?'yes':j===q.v?'nop':''):''):j===i?(fin?'yes':'sel'):'');
+ const ver=fin?[i,...(a==='loc'&&!q.ok?[q.v]:[])]:a==='cap'||a==='com'?[i]:[];
+ const dim=M[m].geo[i].b,peq=a!=='loc'&&(I.cd||dim[2]-dim[0]<45)&&!fin;
+ let h=`<div class="bar"><button class="pill" data-a="salir">Salir</button><span class="pr" role="progressbar" aria-label="Progreso" aria-valuenow="${P.res.length}" aria-valuemax="${P.ks.length}"><i style="width:${100*P.res.length/P.ks.length}%"></i></span><span class="sec">${P.n+1} de ${P.ks.length}</span></div><h1 class="q" tabindex="-1">${Q}</h1>`+mapa(m,{tap:a==='loc'&&!fin,cls,etq:ver,ring:peq?i:''});
+ if(q.o)h+=`<div class="ops">${q.o.map(o=>`<button class="op ${fin?(o===q.r?'good':o===q.v?'bad':''):''}" data-a="op" data-v="${esc(o)}" ${fin?'disabled':''}>${o}</button>`).join('')}</div>`;
+ if(a==='esc'&&!fin)h+=`<form id="f"><input id="t" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nombre"><button class="big">${P.ex?'Seguir':'Comprobar'}</button></form>`;
+ if(fin){const R=a==='loc'||a==='esc'?I.n:q.r;h+=`<div class="fb ${q.ok?'good':'bad'}" role="status"><b>${q.ok?(q.casi?'¡Casi perfecto!':'¡Muy bien!'):a==='loc'?`Has tocado ${it(m,q.v).n}`:'No es esa'}</b>${q.ok?(q.casi?`<p>Se escribe <strong>${R}</strong>.</p>`:''):`<p>${a==='loc'?`${R} es la verde.`:`Es <strong>${R}</strong>.`}</p>`}${a==='cap'&&I.x?`<p>${I.x}</p>`:''}</div><button class="big" id="seg" data-a="seg">${P.n+1<P.ks.length?'Seguir':'Ver el resultado'}</button>`}
+ return h},
+fin(){const n=P.res.filter(Boolean).length,t=P.ks.length,m=P.t.m,r={},nt=10*n/t;P.ks.forEach((k,j)=>{const i=k.split('.')[2];r[i]=(r[i]??true)&&P.res[j]});const mal=Object.keys(r).filter(i=>!r[i]);
+ return `<h1 tabindex="-1" style="margin:10px 0 4px">${P.ex?`Nota: ${n10(nt)}`:`${n} de ${t}`}</h1>${P.ex?`<p class="sec">${n} de ${t} bien</p>`:''}<p style="font-size:18px;margin-bottom:14px">${n===t?'¡Todo bien! Puedes pasar a otra actividad.':n>=t*.7?'¡Muy bien! Ya casi lo tienes.':'Vas aprendiendo. Repite y saldrá mejor.'}</p>`+mapa(m,{cls:i=>i in r?(r[i]?'yes':'nop'):'',etq:Object.keys(r)})+
+ (mal.length?`<div class="card" style="margin-bottom:14px"><b>Para repasar</b>${P.ex?P.det.map(([a,i,v])=>`<p style="margin-top:6px"><strong>${it(m,i).n}</strong><br><span class="sec">${a==='loc'?`Tocaste ${it(m,v).n}`:`Escribiste «${esc(v)}»`}</span></p>`).join(''):`<p>${mal.map(i=>it(m,i).n).join(', ')}</p>`}</div>`:'')+
+ `<div class="col">${P.rep?(fallos(m).length?`<button class="big" data-a="rep" data-v="${m}">Seguir repasando</button>`:''):P.ex?`<button class="big" data-a="${mal.length?'rep':'examen'}" data-v="${m}">${mal.length?'Repasar los fallos':'Repetir el examen'}</button>`:`<button class="big" data-a="jugar" data-v="${P.t.a}">Otra ronda</button>`}<button class="big alt" data-a="menu" data-v="${m}">Volver a las actividades</button></div>`}};
+function draw(q){document.documentElement.classList.toggle('clar',!!D.clar);$('#app').innerHTML=S[V.v]();ro.disconnect();if($('#mapa')){ro.observe($('#mapa'));vista()}if(!q){scrollTo(0,0);($('#t')||$('h1'))?.focus({preventScroll:true})}}
+function go(v){V=v;draw()}
+const A={home:()=>go({v:'home'}),menu:m=>go({v:'menu',m}),tema(){D.clar=!D.clar;save();draw(1)},nom(){D.nom=!D.nom;save();draw(1)},
+ zona(z){D.z=z;save();V.sel=null;Z=inicio(V.m);draw(1)},exp(m){V={v:'exp',m};Z=inicio(m);draw()},jugar:a=>jugar(V.m||P.t.m,a),rep:repaso,examen,op:resp,seg:seguir,salir:()=>go({v:'menu',m:P.t.m}),zm:k=>zoom(+k)};
+document.addEventListener('click',e=>{if(e.target.closest?.('#mapa.tap')){const r=mov<=8&&e.detail&&pieza(e.clientX,e.clientY);if(r)toca(r);return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('submit',e=>{e.preventDefault();const v=$('#t').value.trim();if(v)resp(v)});
+document.addEventListener('keydown',e=>{const r=e.target.dataset?.r;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(r);$(`[data-r="${r}"]`)?.focus()}});
+const H=window.claude?.hot;H?.snapshot?.(()=>({V,P,Z}));
+const boot=d=>{if(d?.V&&S[d.V.v]){V=d.V;P=d.P;Z=d.Z||Z}draw(1)};
+H?.ready?H.ready(boot):boot(H?.data);
+}</script></body></html>
