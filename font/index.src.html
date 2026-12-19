@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Applica'T Primaria · Mapas</title>
-<meta name="claude:search" content="App para estudiar el mapa de España en primaria: comunidades autónomas y provincias. Se explora el mapa tocándolo y se practica localizando, nombrando, escribiendo y relacionando capitales, con examen, repaso de errores y mapa de progreso. Diseño oscuro con colores vivos y opción clara; parecida a un mapa mudo interactivo tipo Seterra.">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Applica'T Primaria</title>
+<meta name="claude:search" content="App de estudio para primaria con página de inicio, avisos, agenda con calendario, asignaturas y estadísticas personales. La primera asignatura, Social Science, trae mapas mudos interactivos de las comunidades autónomas y provincias de España, con prácticas, examen y repaso de errores. Diseño oscuro con colores vivos y opción clara; parecida a una agenda escolar con juegos tipo Seterra.">
 <style>@font-face{font-family:Lexend;src:url(data:font/woff2;base64,@@FONT@@) format('woff2');font-weight:100 900}
 :root{color-scheme:dark;--bg:#1B1530;--sf:#2A2247;--s2:#352B5A;--bd:#5A4D91;--ed:#120D24;--tx:#F5F1FF;--sec:#CFC6EE;--pr:#6A47F0;--pe:#3A22B8;--ok:#4ADE80;--okb:#173D33;--no:#FF8F8F;--nob:#4A2036;--sea:#1D2C5E;--seat:#A9BBF0;--vec:#3C4478;--land:#9385D6;--ln:#1B1530}
 :root.clar{color-scheme:light;--bg:#FFF4DC;--sf:#FFF;--s2:#F6EBCB;--bd:#D9C68E;--ed:#E2D2A0;--tx:#1F1B3A;--sec:#5B5278;--pr:#5B3DF5;--ok:#0F7A4E;--okb:#DDF5E8;--no:#B3261E;--nob:#FFE3DD;--sea:#BFE3FA;--seat:#2B5A80;--vec:#DDE3D8;--land:#FFFBEF;--ln:#5B5278}
@@ -45,8 +45,17 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .lb{font-weight:500;dominant-baseline:central;pointer-events:none;fill:#251B4A}.lb.out{fill:var(--tx)}.pu{fill:#251B4A;pointer-events:none}
 .sl{fill:var(--seat);text-anchor:middle;pointer-events:none;font-weight:500}
 .ring{fill:none;stroke:#FFC93C;stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none;animation:p 1.3s infinite alternate}@keyframes p{to{opacity:.25}}
-form{display:flex;gap:10px}input{flex:1;min-height:54px;padding:8px 18px;border-radius:18px;border:2px solid var(--bd);background:var(--sf);font-size:18px;font-weight:600}form .big{width:auto}
-@media(min-width:640px){.two{grid-template-columns:1fr 1fr}h1{font-size:36px}}
+form{display:flex;gap:10px}form.col{display:grid;gap:16px}form label>input{width:100%;margin-top:6px}.rb{display:inline-flex;align-items:center;cursor:pointer}.rb input{position:absolute;opacity:0;min-height:0;width:1px}.rb:has(:checked){background:var(--pr);border-color:var(--pr);color:#fff}.rb:has(:focus-visible){outline:3px solid #FFC93C;outline-offset:3px}
+.mi{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.av{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;min-height:56px;border-radius:18px;background:var(--c);color:#1A1030;font-weight:500;line-height:1.3}.ab{flex:none;min-height:44px;padding:6px 14px;border-radius:99px;font-weight:600;font-size:14px}.av .ab{background:#1A1030;color:#fff}.ag .ab{color:var(--sec)}.ag{padding:8px 4px 8px 12px;gap:10px}
+.tk{flex:none;width:44px;height:44px;border-radius:14px;border:2px solid var(--c);display:grid;place-items:center}.tk[aria-pressed=true]{background:var(--c);color:#1A1030}.he{text-decoration:line-through;opacity:.65}
+.ts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.ts div{background:var(--sf);border:2px solid var(--bd);border-radius:20px;padding:12px 16px}.ts b{display:block;font-size:30px;line-height:1.1}.ts span{color:var(--sec);font-size:15px}
+.sm{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:150px}.sm div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}.sm i{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:#FFC93C;flex-shrink:1}.sm b{font-size:13px;font-weight:500;color:var(--sec)}.sm span{font-size:14px;font-weight:600}
+.bs{display:grid;gap:12px}.bl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px;gap:10px;align-items:center}.bl b{text-align:right;font-size:14px;white-space:nowrap}input{flex:1;min-height:54px;padding:8px 18px;border-radius:18px;border:2px solid var(--bd);background:var(--sf);font-size:18px;font-weight:600}form .big{width:auto}
+textarea{display:block;width:100%;margin-top:6px;padding:12px 18px;border-radius:18px;border:2px solid var(--bd);background:var(--sf);color:inherit;font:500 17px/1.4 Lexend,sans-serif;resize:vertical}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cd{text-align:center;font-size:13px;color:var(--sec)}.cg button{height:48px;border-radius:14px;text-align:center;font-weight:500;padding:4px 0 0;line-height:1.3}.cg .hy{border:2px solid #FFC93C;padding-top:2px}.cg [aria-pressed=true]{background:var(--pr);color:#fff;font-weight:700}.cg i{display:flex;justify-content:center;gap:3px;height:10px;align-items:center}.cg u{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.fle{width:44px;height:44px;border-radius:50%;border:2px solid var(--bd);text-align:center;font-size:22px;line-height:1;padding:0}.cal .ab{color:var(--sec)}.ag span.ab{display:grid;place-items:center;pointer-events:none}
+@media(min-width:640px){.ts{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}h1{font-size:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
 </style></head><body><main id="app"></main>
 <script>
@@ -93,7 +102,7 @@ const ACT={
  com:{n:'¿De qué comunidad?',s:'Une cada provincia con su comunidad',c:'#F59BD9',i:'link',m:'p',f:(m,i)=>!uni(G.pc[i])},
  cap:{n:'Capitales',s:'Elige la capital',c:'#FF8A6B',i:'star',f:(m,i)=>m==='c'?!COM[i].cd:DIST.includes(i)},
  esc:{n:'Escribe el nombre',s:'Sin pistas: el más difícil',c:'#B79CFF',i:'pen'}};
-const IC={pin:'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9 9.500a3 2.500 0 0 1 6 0c0 2-2 2-3 3.500M12 17h.01"/>',link:'<path d="M9 15l6-6M10 6l1-1a4.500 4.500 0 0 1 7 7l-1 1M14 18l-1 1a4.500 4.500 0 0 1-7-7l1-1"/>',star:'<path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/>',pen:'<path d="M13 21h8M4 16 16.500 3.500a2.800 2.800 0 0 1 4 4L8 20l-5 1z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',eye:'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const IC={globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10"/>',pin:'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',ask:'<circle cx="12" cy="12" r="10"/><path d="M9 9.500a3 2.500 0 0 1 6 0c0 2-2 2-3 3.500M12 17h.01"/>',link:'<path d="M9 15l6-6M10 6l1-1a4.500 4.500 0 0 1 7 7l-1 1M14 18l-1 1a4.500 4.500 0 0 1-7-7l1-1"/>',star:'<path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/>',pen:'<path d="M13 21h8M4 16 16.500 3.500a2.800 2.800 0 0 1 4 4L8 20l-5 1z"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/>',bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2.200 2.200 0 0 0 4 0"/>',cal:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',ok:'<path d="m5 12 5 5 9-10"/>',eye:'<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
 const ic=n=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg></span>`;
 const $=s=>document.querySelector(s),KEY='applicat-primaria-mapas';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -101,34 +110,38 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const net=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/^ *((principado|comunidad foral|comunidad|region|provincia|islas|illes|la|las|a|el) +(de +)?)+/,'').replace(/ +/g,' ').trim();
 
 // Progreso: solo en este dispositivo. ok['c.loc.01']=1 acertada la última vez, 0 fallada
-let D={ok:{},z:'todas',clar:0,nom:1,ex:{},t:{},pk:{},pr:[]};
+let D={ok:{},z:'todas',clar:0,nom:1,ex:{},t:{},pk:{},pr:[],h:[],no:[],np:{},ap:'',vi:{}};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 let V={v:'home'},P=null;
 // SINCRONIZACIÓN (solo en la app instalada): manda lo pendiente a la hoja de Google y recoge lo de los demás dispositivos
 const NUBE=/(^|\.)github\.io$|^localhost$/.test(location.hostname)?'@@URL@@':'';
-let clave='',nube='',ocup=0;try{clave=localStorage.getItem(KEY+'-clave')||''}catch(e){}
+let clave='',nube='',ocup=0,adu='',adm='';try{adu=localStorage.getItem(KEY+'-adulto')||''}catch(e){}try{clave=localStorage.getItem(KEY+'-clave')||''}catch(e){}
+const olvida=()=>{adu='';try{localStorage.removeItem(KEY+'-adulto')}catch(e){}};
 const apunta=(k,v)=>{D.ok[k]=v;D.t[k]=Date.now();D.pk[k]=1};
 const NZ=z=>z==='c'?'Todas':ZONAS.find(x=>x[0]===z.slice(2))[1];
 function cierra(){if(!P||!P.res.length||P.fin)return;P.fin=1;const f=P.ks.filter((k,i)=>P.res[i]===false);
- D.pr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:Date.now(),m:M[P.t.m].n,a:P.ex?'Examen':P.rep?'Test de errores':ACT[P.t.a].n,z:P.rep?'':NZ(P.ex||(P.t.m==='c'?'c':'p.'+D.z)),b:P.res.filter(Boolean).length,n:P.res.length,f,fn:f.map(k=>it(P.t.m,k.slice(6)).n),inc:P.res.length<P.ks.length});
- const u=D.pr[D.pr.length-1];if(u.inc)u.a+=' (sin acabar)';D.pr=D.pr.slice(-200);save();sinc()}
+ D.pr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:Date.now(),s:deTema(M[P.t.m].n).n,m:M[P.t.m].n,a:P.ex?'Examen':P.rep?'Test de errores':ACT[P.t.a].n,z:P.rep?'':NZ(P.ex||(P.t.m==='c'?'c':'p.'+D.z)),b:P.res.filter(Boolean).length,n:P.res.length,f,fn:f.map(k=>it(P.t.m,k.slice(6)).n),inc:P.res.length<P.ks.length});
+ const u=D.pr[D.pr.length-1];if(u.inc)u.a+=' (sin acabar)';D.h.push({...u,dis:aparato()});D.h=D.h.slice(-400);D.pr=D.pr.slice(-200);save();sinc()}
 const aparato=()=>{const u=navigator.userAgent;return/iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Móvil Android':'Tableta Android'):'Ordenador'};
 async function sinc(){if(!NUBE||!clave||ocup||!navigator.onLine)return;ocup=1;nube='Guardando…';
- const est={},ids=D.pr.map(x=>x.id);for(const k in D.pk){const[m,a,i]=k.split('.');if(M[m]&&ACT[a]&&k in D.ok)est[k]=[D.ok[k],D.t[k]||1,M[m].n,ACT[a].n,it(m,i).n]}
- try{const c=new AbortController(),to=setTimeout(()=>c.abort(),30000);const x=await(await fetch(NUBE,{method:'POST',body:JSON.stringify({clave,dis:aparato(),est,ron:D.pr}),signal:c.signal})).json();clearTimeout(to);
+ const est={},ids=D.pr.map(x=>x.id),not=Object.keys(D.np).map(i=>D.no.find(n=>n.i===i)||{i,del:1,t:D.np[i]});for(const k in D.pk){const[m,a,i]=k.split('.');if(M[m]&&ACT[a]&&k in D.ok)est[k]=[D.ok[k],D.t[k]||1,M[m].n,ACT[a].n,it(m,i).n]}
+ try{const c=new AbortController(),to=setTimeout(()=>c.abort(),30000);const x=await(await fetch(NUBE,{method:'POST',body:JSON.stringify({clave,adulto:adu,dis:aparato(),est,ron:D.pr,not}),signal:c.signal})).json();clearTimeout(to);
   if(!x.ok)nube={clave:'La clave no coincide con la de la hoja.',sinclave:'Falta escribir la clave en la hoja, en la pestaña Ajustes.',espera:'Demasiados intentos. Prueba dentro de 10 minutos.'}[x.error]||'No se ha podido guardar. Se reintentará.';
   else{for(const k in est)if((D.t[k]||1)===est[k][1])delete D.pk[k];D.pr=D.pr.filter(y=>!ids.includes(y.id));
    for(const k in x.est){const[v,t]=x.est[k];if(!(k in D.ok)||t>(D.t[k]||0)){D.ok[k]=v;D.t[k]=t;delete D.pk[k]}}
    for(const k in x.ex){const[n,z]=k.split('|'),q=n===M.c.n?'c':'p.'+(ZONAS.find(y=>y[1]===z)||[])[0],b=D.ex[q];if(q==='c'||!q.endsWith('undefined'))D.ex[q]={u:x.ex[k],m:Math.max(x.ex[k],b?b.m:0)}}
+   if(adu&&'ad'in x){if(x.ad)adm='';else{adm='La clave de adulto no coincide o falta en la hoja (pestaña Ajustes).';olvida()}}
+   if(x.not){for(const n of not)if(D.np[n.i]===n.t)delete D.np[n.i];D.no=[...x.not.filter(n=>!D.np[n.i]),...D.no.filter(n=>D.np[n.i])]}
+   if(x.his){const v=new Set(x.his.map(h=>h.id));D.h=[...x.his,...D.h.filter(h=>!v.has(h.id))].sort((a,b)=>a.t-b.t).slice(-400)}
    save();nube='Guardado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.'}
  }catch(e){nube='Sin conexión. Se guardará más tarde.'}
- ocup=0;if(['home','menu','nube'].includes(V.v)&&document.activeElement?.id!=='k')draw(1)}
+ ocup=0;if(['home','soc','menu','nube','cuenta','adulto'].includes(V.v)&&!/^(k|ka|na)$/.test(document.activeElement?.id))draw(1)}
 const zona=m=>m==='c'?null:ZONAS.find(z=>z[0]===D.z)[2];
 const pool=(m,a,z=zona(m))=>M[m].ids.filter(i=>(!z||z.includes(it(m,i).com))&&(!a||!ACT[a].f||ACT[a].f(m,i)));
 const acts=m=>Object.keys(ACT).filter(a=>!ACT[a].m||ACT[a].m===m);
 const hechas=(m,a,z)=>pool(m,a,z).filter(i=>D.ok[`${m}.${a}.${i}`]===1).length;
-const fallos=m=>Object.keys(D.ok).filter(k=>D.ok[k]===0&&k[0]===m);
+const fallos=m=>Object.keys(D.ok).filter(k=>D.ok[k]===0&&k.startsWith(m+'.'));
 // Una pieza se pinta en el mapa de progreso cuando se ha localizado y nombrado bien
 const sabida=(m,i)=>['loc','nom'].every(a=>D.ok[`${m}.${a}.${i}`]===1);
 const color=(m,i)=>COL[G.col[m==='c'?i:G.pc[i]]];
@@ -205,14 +218,70 @@ function repaso(m){const ks=mix(fallos(m)).slice(0,10);if(!ks.length)return go({
 
 const bar=(t,a='home',v='')=>`<div class="bar"><button class="pill" data-a="${a}" data-v="${v}">Atrás</button><b>${t}</b></div>`;
 const zonas=()=>`<div class="chips" role="group" aria-label="Zona">${ZONAS.map(z=>`<button class="pill" data-a="zona" data-v="${z[0]}" aria-pressed="${D.z===z[0]}">${z[1]}</button>`).join('')}</div>`;
+// AGENDA Y AVISOS. i: id, k: Examen, Deberes, Otro o Aviso, x: texto, f: fecha (en un aviso, hasta cuándo), h: hecho, t: última modificación
+const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dia=f=>{const[a,b,c]=f.split('-');return new Date(a,b-1,c)},faltan=f=>Math.round((dia(f)-dia(iso()))/864e5);
+const cuando=f=>{const n=faltan(f);return n===0?'Hoy':n===1?'Mañana':n<0?(n===-1?'Ayer':`Hace ${-n} días`):n<7?dia(f).toLocaleDateString('es-ES',{weekday:'long'}).replace(/^./,c=>c.toUpperCase())+`, en ${n} días`:`En ${n} días`};
+const KN={Examen:'#FF8A6B',Deberes:'#6BC5FF',Otro:'#3DDC97'};
+const toca_=n=>{n.t=Date.now();D.np[n.i]=n.t;save();sinc()};
+const agenda=()=>D.no.filter(n=>n.k!=='Aviso'&&n.f&&(faltan(n.f)>=0||!n.h&&faltan(n.f)>-8)).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+// Los avisos solo los escribe el adulto: el servidor rechaza los que llegan sin su clave
+function avisos(){const l=D.no.filter(n=>n.k==='Aviso'&&(!n.f||faltan(n.f)>=0)&&(adu||D.vi[n.i]!==n.t)).sort((a,b)=>b.t-a.t).map(n=>({x:esc(n.x).replace(/\n/g,'<br>'),c:'#FFC93C',i:'bell',b:adu?['edita',n.i,'Cambiar']:['visto',n.i,'Visto']}));
+ const e=agenda().find(n=>n.k==='Examen'&&!n.h&&faltan(n.f)>=0&&faltan(n.f)<=3);if(e)l.unshift({x:`<b>${cuando(e.f).replace(/,.*/,'')}: examen.</b> ${esc(e.x)}`,c:KN.Examen,i:'cal'});
+ const f=fallos('c').length+fallos('p').length,m=fallos('p').length>=fallos('c').length?'p':'c';if(f)l.push({x:`<b>Social Science:</b> ${f} ${f===1?'pregunta':'preguntas'} para repasar.`,c:'#FF8F8F',i:'redo',b:['rep',m,'Repasar']});return l}
+// ESTADÍSTICAS
+const dt=t=>iso(new Date(t));
+function racha(){const s=new Set(D.h.map(h=>dt(h.t)));const d=new Date();if(!s.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+// CALENDARIO: se toca un día para ver o apuntar cosas; las flechas cambian de mes
+const CAL={d:iso(),m:iso().slice(0,7)};
+const mesDe=(m,k)=>{const[a,b]=m.split('-');return iso(new Date(a,b-1+k,1)).slice(0,7)};
+const fila=(n,f)=>`<div class="row ag" style="--c:${KN[n.k]||KN.Otro}"><button class="tk" data-a="hecho" data-v="${n.i}" aria-pressed="${!!n.h}" aria-label="Hecho: ${esc(n.x)}">${n.h?`<svg class="mi" viewBox="0 0 24 24">${IC.ok}</svg>`:''}</button><button class="gr" data-a="edita" data-v="${n.i}"><b class="${n.h?'he':''}">${esc(n.x)}</b><span class="sec">${n.k}${f?` · ${cuando(n.f)} (${dia(n.f).toLocaleDateString('es-ES',{day:'numeric',month:'short'})})`:''}</span></button><span class="ab" aria-hidden="true">Cambiar</span></div>`;
+function calendario(){const[a,b]=CAL.m.split('-'),p=new Date(a,b-1,1),h=(p.getDay()+6)%7,N=new Date(a,b,0).getDate(),hoy=iso(),por={};D.no.forEach(n=>{if(n.k!=='Aviso'&&n.f)(por[n.f]??=[]).push(n)});
+ const hd=por[CAL.d]||[],pr=agenda().filter(n=>n.f!==CAL.d&&!n.h&&faltan(n.f)>=0).slice(0,5);
+ return `<div class="card cal"><div class="fl" style="margin-bottom:8px"><b class="gr" style="font-size:18px" aria-live="polite">${p.toLocaleDateString('es-ES',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())}</b>${CAL.m!==hoy.slice(0,7)||CAL.d!==hoy?'<button class="ab" data-a="hoy">Hoy</button>':''}<button class="fle" data-a="mes" data-v="-1" aria-label="Mes anterior">‹</button><button class="fle" data-a="mes" data-v="1" aria-label="Mes siguiente">›</button></div>
+ <div class="cg">${['L','M','X','J','V','S','D'].map(d=>`<span class="cd">${d}</span>`).join('')}${'<span></span>'.repeat(h)}${[...Array(N)].map((_,i)=>{const f=`${CAL.m}-${String(i+1).padStart(2,'0')}`,l=por[f]||[];return `<button data-a="dia" data-v="${f}" class="${f===hoy?'hy':''}" aria-pressed="${f===CAL.d}" aria-label="${dia(f).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}${l.length?`, ${l.length} ${l.length===1?'cosa apuntada':'cosas apuntadas'}`:''}">${i+1}<i>${l.slice(0,3).map(n=>`<u style="background:${KN[n.k]||KN.Otro};${n.h?'opacity:.4':''}"></u>`).join('')}</i></button>`}).join('')}</div></div>
+ <div class="fl" style="margin:16px 0 10px"><b class="gr">${dia(CAL.d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</b><button class="pill" data-a="nota">+ Añadir</button></div>
+ ${hd.length?`<div class="col">${hd.map(n=>fila(n)).join('')}</div>`:'<p class="sec">No hay nada apuntado este día.</p>'}${pr.length?`<h2>Próximamente</h2><div class="col">${pr.map(n=>fila(n,1)).join('')}</div>`:''}`}
+// ASIGNATURAS. n: nombre, a: pantalla que abre, i: icono, c: color, t: temas (como se guardan en el registro). Para añadir una, basta otra línea y su pantalla
+const ASIG=[{n:'Social Science',a:'soc',i:'globe',c:'#6BC5FF',t:[M.c.n,M.p.n]}];
+const deTema=m=>ASIG.find(a=>a.t.includes(m))||{n:'Otras',c:'#B79CFF',i:'star',t:[]};
+const cuenta_=H=>{const b=H.reduce((s,h)=>s+h.b,0),n=H.reduce((s,h)=>s+h.n,0);return{n,r:H.length,p:n?Math.round(100*b/n):0}};
+const fecha_=t=>{const n=faltan(dt(t));return n===0?'Hoy':n===-1?'Ayer':new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})};
+const ronda_=h=>`<div class="fl"><span class="gr"><b style="font-weight:600">${esc(h.a)}</b><br><span class="sec">${esc(h.m)}${h.z&&h.z!=='Todas'?' · '+esc(h.z):''} · ${fecha_(h.t)}</span></span><b class="nota">${h.a==='Examen'?n10(10*h.b/h.n):`${h.b} de ${h.n}`}</b></div>`;
 const S={
-home(){return `<div class="bar"><b>Applica’T · Primaria</b><button class="pill" data-a="tema">${D.clar?'Oscuro':'Claro'}</button></div>
- <h1 tabindex="-1">El mapa de España</h1><p class="sec" style="margin:6px 0 16px">Acierta en «Localiza» y en «¿Cuál es?» y cada pieza cogerá su color.</p>
- <div class="col two">${['c','p'].map(m=>{const t=M[m].ids.filter(i=>sabida(m,i)).length;return `<button class="hero" data-a="menu" data-v="${m}">${mapa(m,{mini:1,fill:i=>sabida(m,i)?color(m,i):''})}<span class="fl"><span class="gr"><b>${M[m].n}</b>${M[m].s}</span><span class="nota">${t?`${t} de ${M[m].ids.length}`:'Empieza'}</span></span></button>`}).join('')}</div>${NUBE?`<button class="row" style="margin-top:16px" data-a="nube"><span class="gr"><b>Progreso compartido</b><span class="sec">${clave?nube||'Conectado':'Sin conectar: solo se guarda aquí'}</span></span></button>`:''}`},
-nube(){return bar('Progreso compartido')+`<h1 tabindex="-1" style="font-size:24px">${clave?'Este dispositivo está conectado':'Conecta este dispositivo'}</h1><p style="margin:10px 0 16px">${clave?'Los resultados se guardan en la hoja de Google y se comparten con los demás dispositivos.':'Escribe la clave familiar. Es la misma en todos los dispositivos y solo se pide una vez.'}</p>
- ${nube?`<p class="card" role="status" style="margin-bottom:14px">${nube}</p>`:''}${clave?`<div class="col"><button class="big" data-a="sinc">Guardar ahora</button><button class="big alt" data-a="descon">Desconectar este dispositivo</button></div>`:`<form id="fk"><input id="k" type="password" autocomplete="off" aria-label="Clave familiar"><button class="big">Conectar</button></form>`}`},
+home(){const av=avisos();
+ return `<div class="bar"><b>Applica’T · Primaria</b><button class="pill fl" style="gap:8px" data-a="cuenta"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC.user}</svg>${D.ap?esc(D.ap):'Mi cuenta'}</button></div>
+ <h1 tabindex="-1" style="margin-bottom:14px">${D.ap?`¡Hola, ${esc(D.ap)}!`:'¡Hola!'}</h1>
+ ${adu?`<div class="fl" style="margin-bottom:12px"><h2 class="gr" style="margin:0">Avisos</h2><button class="pill" data-a="nota" data-v="Aviso">+ Escribir aviso</button></div>`:av.length?'<h2 style="margin-top:0">Avisos</h2>':''}${adu&&!av.length?'<p class="card sec">No hay avisos. Lo que escribas aquí saldrá en sus dispositivos.</p>':''}
+ ${av.length?`<div class="col" style="gap:8px">${av.map(a=>`<div class="av" style="--c:${a.c}"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true">${IC[a.i]}</svg><p class="gr">${a.x}</p>${a.b?`<button class="ab" data-a="${a.b[0]}" data-v="${a.b[1]}">${a.b[2]}</button>`:''}</div>`).join('')}</div>`:''}
+ <h2>Asignaturas</h2><div class="col">${ASIG.map(a=>`<button class="row" style="--c:${a.c}" data-a="${a.a}">${ic(a.i)}<span class="gr"><b style="font-size:20px">${a.n}</b><span class="sec">${a.t.length} actividades</span></span></button>`).join('')}</div>
+ <h2>Agenda</h2>${calendario()}
+ ${NUBE&&!clave?`<button class="row" style="margin-top:16px" data-a="nube"><span class="gr"><b>Progreso compartido</b><span class="sec">Sin conectar: solo se guarda en este dispositivo</span></span></button>`:''}`},
+soc(){return bar('Social Science')+`<h2 tabindex="-1" style="margin-top:4px">El mapa de España</h2> <div class="col two">${['c','p'].map(m=>{const t=M[m].ids.filter(i=>sabida(m,i)).length;return `<button class="hero" data-a="menu" data-v="${m}">${mapa(m,{mini:1,fill:i=>sabida(m,i)?color(m,i):''})}<span class="fl"><span class="gr"><b>${M[m].n}</b>${M[m].s}</span><span class="nota">${t?`${t} de ${M[m].ids.length}`:'Empieza'}</span></span></button>`}).join('')}</div>`},
+asig(){const a=ASIG[V.i],H=D.h.filter(h=>a.t.includes(h.m)),T=cuenta_(H);
+ return bar(a.n,'cuenta')+`<h1 tabindex="-1" style="margin-bottom:4px">${T.n?T.p+' % de aciertos':'Sin empezar'}</h1>${T.n?`<p class="sec">${T.r} ${T.r===1?'ejercicio':'ejercicios'} y ${T.n} preguntas</p>`:'<p class="sec">Cuando hagas algún ejercicio, aquí verás cómo te va.</p>'}
+ ${a.t.map(t=>{const h=H.filter(x=>x.m===t);if(!h.length)return'';const A=[...new Set(h.map(x=>x.a.replace(' (sin acabar)','')))],f={};h.forEach(x=>(x.fn||[]).forEach(q=>f[q]=(f[q]||0)+1));const pe=Object.entries(f).sort((x,y)=>y[1]-x[1]).slice(0,5);
+  return `<h2>${t}</h2><div class="card bs">${A.map(n=>{const c=cuenta_(h.filter(x=>x.a.replace(' (sin acabar)','')===n));return `<div class="bl"><span>${esc(n)}</span><span class="pr"><i style="width:${c.p}%;background:${a.c}"></i></span><b>${c.p} %</b></div>`}).join('')}${pe.length?`<p><span class="sec">Lo que más cuesta:</span> ${pe.map(([q,v])=>`${esc(q)} (${v})`).join(', ')}</p>`:''}</div>`}).join('')}`},
+nota(){const n=V.i&&D.no.find(n=>n.i===V.i),av=(n?n.k:V.k)==='Aviso';
+ return bar(av?(n?'Cambiar aviso':'Escribir aviso'):(n?'Cambiar':'Añadir a la agenda'))+`<form id="fn" class="col">${av?'':`<div class="chips" role="radiogroup" aria-label="Tipo" style="margin:0">${Object.keys(KN).map((k,i)=>`<label class="pill rb"><input type="radio" name="k" value="${k}" ${(n?n.k===k:!i)?'checked':''}>${k}</label>`).join('')}</div>`}
+ <label><span class="sec">${av?'Aviso':'¿Qué hay que recordar?'}</span>${av?`<textarea id="nx" maxlength="300" rows="4">${n?esc(n.x):''}</textarea>`:`<input id="nx" maxlength="120" autocomplete="off" value="${n?esc(n.x):''}">`}</label>
+ <label><span class="sec">${av?'Se verá hasta este día (si lo dejas vacío, hasta que lo borres)':'Día'}</span><input id="nf" type="date" value="${n?n.f:av?'':CAL.d}"></label><p id="ne" class="sec" role="alert"></p><button class="big">Guardar</button>${n?`<button type="button" class="big alt" data-a="borra" data-v="${n.i}">Borrar</button>`:''}</form>`},
+adulto(){return bar('Modo adulto','cuenta')+`<h1 tabindex="-1" style="font-size:24px">${adu?'Modo adulto activado':'Para escribir avisos'}</h1><p style="margin:10px 0 16px">${adu?'En este dispositivo puedes escribir, cambiar y borrar los avisos. Desactívalo si lo va a usar ella.':NUBE?(clave?'Escribe la clave de adulto. Es distinta de la familiar y la pones tú en la hoja, en la pestaña Ajustes.':'Primero conecta este dispositivo en «Progreso compartido».'):'En esta vista previa no hace falta clave. En la app instalada se pedirá la tuya.'}</p>
+ ${adm?`<p class="card" role="alert" style="margin-bottom:14px">${adm}</p>`:''}${adu?'<button class="big alt" data-a="noadu">Desactivar en este dispositivo</button>':NUBE?(clave?'<form id="fd"><input id="ka" type="password" autocomplete="off" aria-label="Clave de adulto"><button class="big">Activar</button></form>':''):'<button class="big" data-a="siadu">Activar</button>'}`},
+cuenta(){const H=D.h,T=cuenta_(H),ra=racha(),ex=H.filter(h=>h.a==='Examen').slice(-5).reverse(),ul=H.filter(h=>h.a!=='Examen').slice(-5).reverse();
+ const D7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=iso(d);return{l:d.toLocaleDateString('es-ES',{weekday:'short'}).slice(0,3),n:H.filter(h=>dt(h.t)===k).reduce((s,h)=>s+h.n,0)}}),mx=Math.max(1,...D7.map(d=>d.n));
+ return bar('Mi cuenta')+`<h1 tabindex="-1">${D.ap?esc(D.ap):'Mis estadísticas'}</h1>
+ <div class="ts"><div><b>${ra}</b><span>${ra===1?'día seguido':'días seguidos'}</span></div><div><b>${T.r}</b><span>${T.r===1?'ejercicio hecho':'ejercicios hechos'}</span></div><div><b>${T.n}</b><span>preguntas contestadas</span></div><div><b>${T.n?T.p+' %':'–'}</b><span>de aciertos</span></div></div>
+ <h2>Esta semana</h2><div class="card"><div class="sm" role="img" aria-label="Preguntas por día: ${D7.map(d=>d.l+' '+d.n).join(', ')}">${D7.map((d,i)=>`<div><span>${d.n||''}</span><i style="height:${d.n?Math.max(6,100*d.n/mx):2}%;${d.n?'':'background:var(--bd)'}"></i><b>${i===6?'Hoy':d.l}</b></div>`).join('')}</div><p class="sec" style="margin-top:8px">Preguntas contestadas cada día</p></div>
+ <h2>Por asignatura</h2><div class="col">${ASIG.map((a,i)=>{const c=cuenta_(H.filter(h=>a.t.includes(h.m)));return `<button class="row" style="--c:${a.c}" data-a="asig" data-v="${i}">${ic(a.i)}<span class="gr"><b>${a.n}</b><span class="sec">${c.r?`${c.r} ${c.r===1?'ejercicio':'ejercicios'}`:'Sin empezar'}</span></span>${c.n?`<span class="nota">${c.p} %</span>`:''}</button>`}).join('')}</div>
+ <h2>Exámenes</h2>${ex.length?`<div class="card bs">${ex.map(ronda_).join('')}</div>`:'<p class="card sec">Todavía no has hecho ningún examen.</p>'}
+ <h2>Lo último que has hecho</h2>${ul.length?`<div class="card bs">${ul.map(ronda_).join('')}</div>`:'<p class="card sec">Aquí saldrán tus ejercicios.</p>'}
+ <h2>Ajustes</h2><form id="fa"><input id="na" maxlength="20" autocomplete="off" aria-label="Apodo" placeholder="Apodo" value="${esc(D.ap)}"><button class="big">Guardar</button></form><p class="sec" style="margin:6px 4px 14px">El apodo se queda en este dispositivo.</p>
+ <div class="col"><button class="row" data-a="tema"><span class="gr"><b>Aspecto</b><span class="sec">${D.clar?'Claro':'Oscuro'}. Toca para cambiarlo</span></span></button>${NUBE?`<button class="row" data-a="nube"><span class="gr"><b>Progreso compartido</b><span class="sec">${clave?nube||'Conectado':'Sin conectar'}</span></span></button>`:''}<button class="row" data-a="adulto"><span class="gr"><b>Modo adulto</b><span class="sec">${adu?'Activado: puedes escribir avisos':'Para escribir avisos'}</span></span></button></div>`},
+nube(){return (clave||D.sin?bar('Progreso compartido','cuenta'):'<div class="bar"><b>Applica’T · Primaria</b></div>')+`<h1 tabindex="-1" style="font-size:24px">${clave?'Este dispositivo está conectado':'Conecta este dispositivo'}</h1><p style="margin:10px 0 16px">${clave?'Los resultados se guardan en la hoja de Google y se comparten con los demás dispositivos.':'Escribe la clave familiar. Es la misma en todos los dispositivos y solo se pide una vez.'}</p>
+ ${nube?`<p class="card" role="status" style="margin-bottom:14px">${nube}</p>`:''}${clave?`<div class="col"><button class="big" data-a="sinc">Guardar ahora</button><button class="big alt" data-a="descon">Desconectar este dispositivo</button></div>`:`<form id="fk"><input id="k" type="password" autocomplete="off" aria-label="Clave familiar"><button class="big">Conectar</button></form>${D.sin?'':'<button class="big alt" style="margin-top:14px" data-a="sinclave">Ahora no</button>'}`}`},
 menu(){const m=V.m,f=fallos(m).length;
- return bar(M[m].n)+`${m==='p'?'<p class="sec">Elige una zona para ir poco a poco.</p>'+zonas():''}
+ return bar(M[m].n,'soc')+`${m==='p'?'<p class="sec">Elige una zona para ir poco a poco.</p>'+zonas():''}
  <div class="col"><button class="row" style="--c:#FFC93C" data-a="exp" data-v="${m}">${ic('eye')}<span class="gr"><b>Explora el mapa</b><span class="sec">Toca cada ${M[m].uno} para conocerla</span></span></button></div>
  <h2>Practica</h2><div class="col">${acts(m).map(a=>{const A=ACT[a],n=pool(m,a).length,h=hechas(m,a);return `<button class="row" style="--c:${A.c}" data-a="jugar" data-v="${a}" ${n?'':'disabled'}>${ic(A.i)}<span class="gr"><b>${A.n}</b><span class="sec">${!n?'En esta zona, cada capital se llama como su provincia':m==='p'&&a==='cap'?'Las que no se llaman como su provincia':A.s}</span></span>${n?`<span class="nota">${h} de ${n}</span>`:''}</button>`}).join('')}</div>
  <h2>Ponte a prueba</h2><button class="row" style="--c:#FFC93C" data-a="examen" data-v="${m}">${ic('star')}<span class="gr"><b>Examen</b><span class="sec">${pool(m).length} preguntas, sin pistas. Las tildes cuentan</span></span><span class="nota">${D.ex[zid(m)]?'Mejor: '+n10(D.ex[zid(m)].m):'Empieza'}</span></button>
@@ -240,13 +309,16 @@ fin(){const n=P.res.filter(Boolean).length,t=P.ks.length,m=P.t.m,r={},nt=10*n/t;
  `<div class="col">${P.rep?(fallos(m).length?`<button class="big" data-a="rep" data-v="${m}">Seguir repasando</button>`:''):P.ex?`<button class="big" data-a="${mal.length?'rep':'examen'}" data-v="${m}">${mal.length?'Repasar los fallos':'Repetir el examen'}</button>`:`<button class="big" data-a="jugar" data-v="${P.t.a}">Otra ronda</button>`}<button class="big alt" data-a="menu" data-v="${m}">Volver a las actividades</button></div>`}};
 function draw(q){document.documentElement.classList.toggle('clar',!!D.clar);$('#app').innerHTML=S[V.v]();ro.disconnect();if($('#mapa')){ro.observe($('#mapa'));vista()}if(!q){scrollTo(0,0);($('#t')||$('h1'))?.focus({preventScroll:true})}}
 function go(v){V=v;draw()}
-const A={nube:()=>go({v:'nube'}),sinc:()=>{sinc();draw(1)},descon(){clave='';nube='';try{localStorage.removeItem(KEY+'-clave')}catch(e){}draw(1)},home:()=>go({v:'home'}),menu:m=>go({v:'menu',m}),tema(){D.clar=!D.clar;save();draw(1)},nom(){D.nom=!D.nom;save();draw(1)},
+const A={sinclave(){D.sin=1;save();go({v:'home'})},asig:i=>go({v:'asig',i:+i}),soc:()=>go({v:'soc'}),cuenta:()=>go({v:'cuenta'}),nota:k=>go({v:'nota',k}),edita:i=>go({v:'nota',i}),visto(i){D.vi[i]=D.no.find(n=>n.i===i).t;save();draw(1)},
+ dia(f){CAL.d=f;draw(1);$(`[data-a=dia][data-v="${f}"]`)?.focus({preventScroll:true})},mes(k){CAL.m=mesDe(CAL.m,+k);CAL.d=CAL.m===iso().slice(0,7)?iso():CAL.m+'-01';draw(1);$(`[data-a=mes][data-v="${k}"]`)?.focus({preventScroll:true})},hoy(){CAL.d=iso();CAL.m=CAL.d.slice(0,7);draw(1)},
+ adulto:()=>{adm='';go({v:'adulto'})},siadu(){adu='vista-previa';try{localStorage.setItem(KEY+'-adulto',adu)}catch(e){}draw(1)},noadu(){olvida();draw(1)},hecho(i){const n=D.no.find(n=>n.i===i);n.h=n.h?0:1;toca_(n);draw(1)},borra(i){D.no=D.no.filter(n=>n.i!==i);D.np[i]=Date.now();save();sinc();go({v:'home'})},nube:()=>go({v:'nube'}),sinc:()=>{sinc();draw(1)},descon(){clave='';nube='';try{localStorage.removeItem(KEY+'-clave')}catch(e){}draw(1)},home:()=>go({v:'home'}),menu:m=>go({v:'menu',m}),tema(){D.clar=!D.clar;save();draw(1)},nom(){D.nom=!D.nom;save();draw(1)},
  zona(z){D.z=z;save();V.sel=null;Z=inicio(V.m);draw(1)},exp(m){V={v:'exp',m};Z=inicio(m);draw()},jugar:a=>jugar(V.m||P.t.m,a),rep:repaso,examen,op:resp,seg:seguir,salir:()=>{cierra();go({v:'menu',m:P.t.m})},zm:k=>zoom(+k)};
 document.addEventListener('click',e=>{if(e.target.closest?.('#mapa.tap')){const r=mov<=8&&e.detail&&pieza(e.clientX,e.clientY);if(r)toca(r);return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fk'){const v=$('#k').value.trim();if(!v)return;clave=v;try{localStorage.setItem(KEY+'-clave',v)}catch(x){}Object.keys(D.ok).forEach(k=>D.pk[k]=1);sinc().then(()=>{if(/no coincide/.test(nube)){clave='';try{localStorage.removeItem(KEY+'-clave')}catch(x){}}if(V.v==='nube')draw(1)});draw(1);return}const v=$('#t').value.trim();if(v)resp(v)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fa'){D.ap=$('#na').value.trim();save();draw(1);return}if(e.target.id==='fd'){const v=$('#ka').value.trim();if(!v)return;adu=v;adm='';try{localStorage.setItem(KEY+'-adulto',v)}catch(x){}$('#ka').blur();sinc();draw(1);return}if(e.target.id==='fn'){const x=$('#nx').value.trim(),f=$('#nf').value,k=$('[name=k]:checked')?.value||'Aviso';if(!x||!f&&k!=='Aviso'){$('#ne').textContent=!x?'Escribe qué hay que recordar.':'Elige un día.';(x?$('#nf'):$('#nx')).focus();return}
+ let n=V.i&&D.no.find(n=>n.i===V.i);if(n)Object.assign(n,{k,x,f});else{n={i:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),k,x,f,h:0};D.no.push(n)}if(k!=='Aviso'){CAL.d=f;CAL.m=f.slice(0,7)}toca_(n);go({v:'home'});return}if(e.target.id==='fk'){const v=$('#k').value.trim();if(!v)return;clave=v;try{localStorage.setItem(KEY+'-clave',v)}catch(x){}Object.keys(D.ok).forEach(k=>D.pk[k]=1);sinc().then(()=>{if(/^Guardado/.test(nube)&&!D.sin){D.sin=1;save();if(V.v==='nube')return go({v:'home'})}if(/no coincide|Falta escribir/.test(nube)){clave='';try{localStorage.removeItem(KEY+'-clave')}catch(x){}}if(V.v==='nube')draw(1)});draw(1);return}const v=$('#t').value.trim();if(v)resp(v)});
 document.addEventListener('keydown',e=>{const r=e.target.dataset?.r;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(r);$(`[data-r="${r}"]`)?.focus()}});
 const H=window.claude?.hot;H?.snapshot?.(()=>({V,P,Z}));
-const boot=d=>{if(d?.V&&S[d.V.v]){V=d.V;P=d.P;Z=d.Z||Z}draw(1)};
+const boot=d=>{if(d?.V&&S[d.V.v]){V=d.V;P=d.P;Z=d.Z||Z}else if(NUBE&&!clave&&!D.sin)V={v:'nube'};draw(1)};
 H?.ready?H.ready(boot):boot(H?.data);
 addEventListener('online',sinc);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});sinc();
 }</script></body></html>

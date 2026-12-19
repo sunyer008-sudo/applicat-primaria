@@ -1,6 +1,6 @@
 # Applica'T Primaria
 
-App web instalable para estudiar el mapa de España (comunidades autónomas y provincias).
+App web instalable de estudio para primaria: avisos, agenda, asignaturas y estadísticas. Primera asignatura: Social Science (mapas de comunidades autónomas y provincias).
 
 - **Instalar:** en Android, menú de Chrome > «Instalar aplicación». En iPhone o iPad, Safari > Compartir > «Añadir a pantalla de inicio».
 - **Datos:** el progreso se guarda en cada dispositivo y, si se conecta con la clave familiar, en una hoja de Google privada. Este repositorio no contiene datos personales ni la clave.
