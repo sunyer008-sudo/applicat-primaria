@@ -101,10 +101,29 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const net=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/^ *((principado|comunidad foral|comunidad|region|provincia|islas|illes|la|las|a|el) +(de +)?)+/,'').replace(/ +/g,' ').trim();
 
 // Progreso: solo en este dispositivo. ok['c.loc.01']=1 acertada la última vez, 0 fallada
-let D={ok:{},z:'todas',clar:0,nom:1,ex:{}};
+let D={ok:{},z:'todas',clar:0,nom:1,ex:{},t:{},pk:{},pr:[]};
 try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 let V={v:'home'},P=null;
+// SINCRONIZACIÓN (solo en la app instalada): manda lo pendiente a la hoja de Google y recoge lo de los demás dispositivos
+const NUBE=/(^|\.)github\.io$|^localhost$/.test(location.hostname)?'@@URL@@':'';
+let clave='',nube='',ocup=0;try{clave=localStorage.getItem(KEY+'-clave')||''}catch(e){}
+const apunta=(k,v)=>{D.ok[k]=v;D.t[k]=Date.now();D.pk[k]=1};
+const NZ=z=>z==='c'?'Todas':ZONAS.find(x=>x[0]===z.slice(2))[1];
+function cierra(){if(!P||!P.res.length||P.fin)return;P.fin=1;const f=P.ks.filter((k,i)=>P.res[i]===false);
+ D.pr.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),t:Date.now(),m:M[P.t.m].n,a:P.ex?'Examen':P.rep?'Test de errores':ACT[P.t.a].n,z:P.rep?'':NZ(P.ex||(P.t.m==='c'?'c':'p.'+D.z)),b:P.res.filter(Boolean).length,n:P.res.length,f,fn:f.map(k=>it(P.t.m,k.slice(6)).n),inc:P.res.length<P.ks.length});
+ const u=D.pr[D.pr.length-1];if(u.inc)u.a+=' (sin acabar)';D.pr=D.pr.slice(-200);save();sinc()}
+const aparato=()=>{const u=navigator.userAgent;return/iPad/.test(u)||/Mac/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Móvil Android':'Tableta Android'):'Ordenador'};
+async function sinc(){if(!NUBE||!clave||ocup||!navigator.onLine)return;ocup=1;nube='Guardando…';
+ const est={},ids=D.pr.map(x=>x.id);for(const k in D.pk){const[m,a,i]=k.split('.');if(M[m]&&ACT[a]&&k in D.ok)est[k]=[D.ok[k],D.t[k]||1,M[m].n,ACT[a].n,it(m,i).n]}
+ try{const c=new AbortController(),to=setTimeout(()=>c.abort(),30000);const x=await(await fetch(NUBE,{method:'POST',body:JSON.stringify({clave,dis:aparato(),est,ron:D.pr}),signal:c.signal})).json();clearTimeout(to);
+  if(!x.ok)nube={clave:'La clave no coincide con la de la hoja.',sinclave:'Falta escribir la clave en la hoja, en la pestaña Ajustes.',espera:'Demasiados intentos. Prueba dentro de 10 minutos.'}[x.error]||'No se ha podido guardar. Se reintentará.';
+  else{for(const k in est)if((D.t[k]||1)===est[k][1])delete D.pk[k];D.pr=D.pr.filter(y=>!ids.includes(y.id));
+   for(const k in x.est){const[v,t]=x.est[k];if(!(k in D.ok)||t>(D.t[k]||0)){D.ok[k]=v;D.t[k]=t;delete D.pk[k]}}
+   for(const k in x.ex){const[n,z]=k.split('|'),q=n===M.c.n?'c':'p.'+(ZONAS.find(y=>y[1]===z)||[])[0],b=D.ex[q];if(q==='c'||!q.endsWith('undefined'))D.ex[q]={u:x.ex[k],m:Math.max(x.ex[k],b?b.m:0)}}
+   save();nube='Guardado a las '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'.'}
+ }catch(e){nube='Sin conexión. Se guardará más tarde.'}
+ ocup=0;if(['home','menu','nube'].includes(V.v)&&document.activeElement?.id!=='k')draw(1)}
 const zona=m=>m==='c'?null:ZONAS.find(z=>z[0]===D.z)[2];
 const pool=(m,a,z=zona(m))=>M[m].ids.filter(i=>(!z||z.includes(it(m,i).com))&&(!a||!ACT[a].f||ACT[a].f(m,i)));
 const acts=m=>Object.keys(ACT).filter(a=>!ACT[a].m||ACT[a].m===m);
@@ -172,10 +191,10 @@ const inicioQ=()=>P.rep?{x:0,y:0,w:G.w}:inicio(P.q.m);
 function jugar(m,a){const ks=mix(pool(m,a)).sort((x,y)=>(D.ok[`${m}.${a}.${x}`]||0)-(D.ok[`${m}.${a}.${y}`]||0)).slice(0,10);ronda(mix(ks).map(i=>`${m}.${a}.${i}`),{m,a})}
 const lev1=(a,b)=>{if(Math.abs(a.length-b.length)>1||a.length<5)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
 const formas=(m,i)=>[it(m,i).n,it(m,i).e,...(it(m,i).o||[])].map(net);
-function resp(v){const q=P.q;q.v=v;if(P.ex){const ok=q.a==='loc'?v===q.i:exacta(q.m,q.i,v);P.res.push(ok);if(!ok)P.det.push([q.a,q.i,v]);D.ok[`${q.m}.${q.a}.${q.i}`]=ok?1:0;if(P.res.length===P.ks.length){const n=10*P.res.filter(Boolean).length/P.ks.length,b=D.ex[P.ex];D.ex[P.ex]={u:n,m:Math.max(n,b?b.m:0),k:(b?b.k:0)+1}}save();return seguir()}
+function resp(v){const q=P.q;q.v=v;if(P.ex){const ok=q.a==='loc'?v===q.i:exacta(q.m,q.i,v);P.res.push(ok);if(!ok)P.det.push([q.a,q.i,v]);apunta(`${q.m}.${q.a}.${q.i}`,ok?1:0);if(P.res.length===P.ks.length){const n=10*P.res.filter(Boolean).length/P.ks.length,b=D.ex[P.ex];D.ex[P.ex]={u:n,m:Math.max(n,b?b.m:0),k:(b?b.k:0)+1}}save();return seguir()}
  if(q.a==='loc')q.ok=v===q.i;else if(q.a==='esc'){const t=net(v),mia=formas(q.m,q.i);q.ok=mia.includes(t);if(!q.ok&&!M[q.m].ids.some(j=>formas(q.m,j).includes(t)))q.ok=q.casi=mia.some(f=>lev1(t,f))}else q.ok=v===q.r;
- P.res.push(q.ok);D.ok[`${q.m}.${q.a}.${q.i}`]=q.ok?1:0;save();draw(1);$('#seg')?.focus({preventScroll:true});$('#seg')?.scrollIntoView({block:'nearest'})}
-function seguir(){P.n++;if(P.n<P.ks.length){P.q=prep(P.ks[P.n]);Z=inicioQ();go({v:'play'})}else{Z=inicioQ();go({v:'fin'})}}
+ P.res.push(q.ok);apunta(`${q.m}.${q.a}.${q.i}`,q.ok?1:0);save();draw(1);$('#seg')?.focus({preventScroll:true});$('#seg')?.scrollIntoView({block:'nearest'})}
+function seguir(){P.n++;if(P.n<P.ks.length){P.q=prep(P.ks[P.n]);Z=inicioQ();go({v:'play'})}else{cierra();Z=inicioQ();go({v:'fin'})}}
 // EXAMEN: todas las piezas de la zona, sin pistas ni corrección hasta el final; al escribir, las tildes cuentan
 const zid=m=>m==='c'?'c':'p.'+D.z;
 function examen(m){const ks=mix(pool(m)).map((i,j)=>`${m}.${j%2?'esc':'loc'}.${i}`);P={t:{m},ex:zid(m),ks:mix(ks),n:0,res:[],det:[]};P.q=prep(P.ks[0]);Z=inicioQ();go({v:'play'})}
@@ -189,7 +208,9 @@ const zonas=()=>`<div class="chips" role="group" aria-label="Zona">${ZONAS.map(z
 const S={
 home(){return `<div class="bar"><b>Applica’T · Primaria</b><button class="pill" data-a="tema">${D.clar?'Oscuro':'Claro'}</button></div>
  <h1 tabindex="-1">El mapa de España</h1><p class="sec" style="margin:6px 0 16px">Acierta en «Localiza» y en «¿Cuál es?» y cada pieza cogerá su color.</p>
- <div class="col two">${['c','p'].map(m=>{const t=M[m].ids.filter(i=>sabida(m,i)).length;return `<button class="hero" data-a="menu" data-v="${m}">${mapa(m,{mini:1,fill:i=>sabida(m,i)?color(m,i):''})}<span class="fl"><span class="gr"><b>${M[m].n}</b>${M[m].s}</span><span class="nota">${t?`${t} de ${M[m].ids.length}`:'Empieza'}</span></span></button>`}).join('')}</div>`},
+ <div class="col two">${['c','p'].map(m=>{const t=M[m].ids.filter(i=>sabida(m,i)).length;return `<button class="hero" data-a="menu" data-v="${m}">${mapa(m,{mini:1,fill:i=>sabida(m,i)?color(m,i):''})}<span class="fl"><span class="gr"><b>${M[m].n}</b>${M[m].s}</span><span class="nota">${t?`${t} de ${M[m].ids.length}`:'Empieza'}</span></span></button>`}).join('')}</div>${NUBE?`<button class="row" style="margin-top:16px" data-a="nube"><span class="gr"><b>Progreso compartido</b><span class="sec">${clave?nube||'Conectado':'Sin conectar: solo se guarda aquí'}</span></span></button>`:''}`},
+nube(){return bar('Progreso compartido')+`<h1 tabindex="-1" style="font-size:24px">${clave?'Este dispositivo está conectado':'Conecta este dispositivo'}</h1><p style="margin:10px 0 16px">${clave?'Los resultados se guardan en la hoja de Google y se comparten con los demás dispositivos.':'Escribe la clave familiar. Es la misma en todos los dispositivos y solo se pide una vez.'}</p>
+ ${nube?`<p class="card" role="status" style="margin-bottom:14px">${nube}</p>`:''}${clave?`<div class="col"><button class="big" data-a="sinc">Guardar ahora</button><button class="big alt" data-a="descon">Desconectar este dispositivo</button></div>`:`<form id="fk"><input id="k" type="password" autocomplete="off" aria-label="Clave familiar"><button class="big">Conectar</button></form>`}`},
 menu(){const m=V.m,f=fallos(m).length;
  return bar(M[m].n)+`${m==='p'?'<p class="sec">Elige una zona para ir poco a poco.</p>'+zonas():''}
  <div class="col"><button class="row" style="--c:#FFC93C" data-a="exp" data-v="${m}">${ic('eye')}<span class="gr"><b>Explora el mapa</b><span class="sec">Toca cada ${M[m].uno} para conocerla</span></span></button></div>
@@ -219,12 +240,13 @@ fin(){const n=P.res.filter(Boolean).length,t=P.ks.length,m=P.t.m,r={},nt=10*n/t;
  `<div class="col">${P.rep?(fallos(m).length?`<button class="big" data-a="rep" data-v="${m}">Seguir repasando</button>`:''):P.ex?`<button class="big" data-a="${mal.length?'rep':'examen'}" data-v="${m}">${mal.length?'Repasar los fallos':'Repetir el examen'}</button>`:`<button class="big" data-a="jugar" data-v="${P.t.a}">Otra ronda</button>`}<button class="big alt" data-a="menu" data-v="${m}">Volver a las actividades</button></div>`}};
 function draw(q){document.documentElement.classList.toggle('clar',!!D.clar);$('#app').innerHTML=S[V.v]();ro.disconnect();if($('#mapa')){ro.observe($('#mapa'));vista()}if(!q){scrollTo(0,0);($('#t')||$('h1'))?.focus({preventScroll:true})}}
 function go(v){V=v;draw()}
-const A={home:()=>go({v:'home'}),menu:m=>go({v:'menu',m}),tema(){D.clar=!D.clar;save();draw(1)},nom(){D.nom=!D.nom;save();draw(1)},
- zona(z){D.z=z;save();V.sel=null;Z=inicio(V.m);draw(1)},exp(m){V={v:'exp',m};Z=inicio(m);draw()},jugar:a=>jugar(V.m||P.t.m,a),rep:repaso,examen,op:resp,seg:seguir,salir:()=>go({v:'menu',m:P.t.m}),zm:k=>zoom(+k)};
+const A={nube:()=>go({v:'nube'}),sinc:()=>{sinc();draw(1)},descon(){clave='';nube='';try{localStorage.removeItem(KEY+'-clave')}catch(e){}draw(1)},home:()=>go({v:'home'}),menu:m=>go({v:'menu',m}),tema(){D.clar=!D.clar;save();draw(1)},nom(){D.nom=!D.nom;save();draw(1)},
+ zona(z){D.z=z;save();V.sel=null;Z=inicio(V.m);draw(1)},exp(m){V={v:'exp',m};Z=inicio(m);draw()},jugar:a=>jugar(V.m||P.t.m,a),rep:repaso,examen,op:resp,seg:seguir,salir:()=>{cierra();go({v:'menu',m:P.t.m})},zm:k=>zoom(+k)};
 document.addEventListener('click',e=>{if(e.target.closest?.('#mapa.tap')){const r=mov<=8&&e.detail&&pieza(e.clientX,e.clientY);if(r)toca(r);return}const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
-document.addEventListener('submit',e=>{e.preventDefault();const v=$('#t').value.trim();if(v)resp(v)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fk'){const v=$('#k').value.trim();if(!v)return;clave=v;try{localStorage.setItem(KEY+'-clave',v)}catch(x){}Object.keys(D.ok).forEach(k=>D.pk[k]=1);sinc().then(()=>{if(/no coincide/.test(nube)){clave='';try{localStorage.removeItem(KEY+'-clave')}catch(x){}}if(V.v==='nube')draw(1)});draw(1);return}const v=$('#t').value.trim();if(v)resp(v)});
 document.addEventListener('keydown',e=>{const r=e.target.dataset?.r;if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toca(r);$(`[data-r="${r}"]`)?.focus()}});
 const H=window.claude?.hot;H?.snapshot?.(()=>({V,P,Z}));
 const boot=d=>{if(d?.V&&S[d.V.v]){V=d.V;P=d.P;Z=d.Z||Z}draw(1)};
 H?.ready?H.ready(boot):boot(H?.data);
+addEventListener('online',sinc);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});sinc();
 }</script></body></html>
